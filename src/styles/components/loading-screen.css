@@ -315,3 +315,47 @@
     max-width: 240px;
   }
 }
+
+/* Light Mode Loading Screen Overrides */
+[data-theme="light"] .cs-loading-screen {
+  background:
+    radial-gradient(ellipse 80% 60% at 85% 10%, rgba(56, 152, 255, 0.24), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 10% 90%, rgba(0, 102, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, #f8fbff 0%, #eaf3ff 100%);
+}
+
+[data-theme="light"] .cs-loading-badge {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 102, 255, 0.18);
+  box-shadow: 0 12px 30px rgba(0, 102, 255, 0.15);
+}
+
+[data-theme="light"] .cs-loading-letter {
+  color: #0b1528;
+}
+
+[data-theme="light"] .cs-letter-highlight {
+  background: linear-gradient(135deg, #0066ff 15%, #1a8cff 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .cs-loading-progress-track {
+  background: rgba(0, 102, 255, 0.12);
+  box-shadow: none;
+}
+
+[data-theme="light"] .cs-loading-progress-bar {
+  background: linear-gradient(90deg, transparent, #0066ff, #38bdf8, transparent);
+  box-shadow: 0 0 10px rgba(0, 102, 255, 0.45);
+}
+
+[data-theme="light"] .cs-loading-message {
+  color: #0b1528;
+}
+
+[data-theme="light"] .cs-loading-status-pill {
+  background: rgba(0, 102, 255, 0.08);
+  border-color: rgba(0, 102, 255, 0.22);
+  color: #0066ff;
+}

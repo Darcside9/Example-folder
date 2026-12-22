@@ -3,8 +3,8 @@
    ========================================================================== */
 
 .site-footer {
-  background: var(--bg-surface-elevated);
-  border-top: 1px solid var(--border-active);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
   padding: 48px 16px 24px 16px;
   width: 100%;
   box-sizing: border-box;
@@ -49,12 +49,12 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(74, 222, 128, 0.05);
-  border: 1px solid rgba(74, 222, 128, 0.15);
+  background: var(--badge-success-bg);
+  border: 1px solid var(--badge-success-border);
   padding: 8px 12px;
   border-radius: var(--radius-full);
   font-size: 0.8rem;
-  color: var(--accent-green);
+  color: var(--badge-success-text);
   font-weight: 600;
   align-self: flex-start;
 }
@@ -72,7 +72,7 @@
 }
 
 .footer-col h4 {
-  color: #fff;
+  color: var(--text-heading);
   font-size: 0.95rem;
   font-weight: 700;
   margin: 0 0 4px 0;
@@ -115,7 +115,7 @@
 }
 
 .payment-pill {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-pill);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.75rem;

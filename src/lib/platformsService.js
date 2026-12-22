@@ -20,14 +20,40 @@ import {
 import { PLATFORM_CATEGORIES } from '../data/sampleLogsData';
 
 const CACHE_KEY = 'cs_platforms_catalog_cache';
+const CACHE_TS_KEY = 'cs_platforms_catalog_cache_ts';
+const PLATFORMS_TTL_MS = 3 * 60 * 1000; // 3 minutes
 let memoryCache = null;
+let memoryCacheTs = 0;
 
 /**
  * Fetch all active platforms and product packages from Google Firebase Firestore.
+ * Uses in-memory + localStorage Stale-While-Revalidate caching for instant renders.
  */
 export async function fetchDynamicPlatforms(forceRefresh = false) {
   if (!forceRefresh && memoryCache && memoryCache.length > 0) {
+    if (Date.now() - memoryCacheTs > PLATFORMS_TTL_MS) {
+      fetchDynamicPlatforms(true).catch(() => {});
+    }
     return memoryCache;
+  }
+
+  // Instant hydration from localStorage before hitting network
+  if (!forceRefresh) {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      const ts = Number(localStorage.getItem(CACHE_TS_KEY) || 0);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          memoryCache = parsed;
+          memoryCacheTs = ts;
+          if (Date.now() - ts > PLATFORMS_TTL_MS) {
+            fetchDynamicPlatforms(true).catch(() => {});
+          }
+          return parsed;
+        }
+      }
+    } catch {}
   }
 
   if (db) {
@@ -82,8 +108,10 @@ export async function fetchDynamicPlatforms(forceRefresh = false) {
 
         if (platforms.length > 0) {
           memoryCache = platforms;
+          memoryCacheTs = Date.now();
           try {
             localStorage.setItem(CACHE_KEY, JSON.stringify(platforms));
+            localStorage.setItem(CACHE_TS_KEY, String(memoryCacheTs));
           } catch {}
           return platforms;
         }

@@ -7,9 +7,10 @@
   bottom: 24px;
   right: 24px;
   max-width: calc(100vw - 48px);
-  background: rgba(10, 19, 44, 0.96);
-  border: 1px solid var(--accent-cyan);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), var(--glow-primary);
+  background: var(--bg-modal);
+  color: var(--text-primary);
+  border: 1px solid var(--border-active);
+  box-shadow: var(--shadow-modal);
   border-radius: var(--radius-md);
   padding: 12px 20px;
   display: flex;
@@ -19,10 +20,10 @@
   animation: slideInUp 0.3s ease;
 }
 
-/* Mobile-first: bottom anchored */
-@media (max-width: 639px) {
+/* Mobile & Tablet: lift toast above bottom nav bar */
+@media (max-width: 1023px) {
   .toast-notification {
-    bottom: env(safe-area-inset-bottom, 24px);
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
     right: 50%;
     transform: translateX(50%);
     width: calc(100vw - 32px);

@@ -17,8 +17,8 @@
 }
 
 .step-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   padding: 24px;
   display: flex;
@@ -27,13 +27,14 @@
   transition: all 0.25s ease;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .step-card:hover {
-  background: var(--bg-surface-elevated);
-  border-color: rgba(56, 189, 248, 0.4);
+  background: var(--bg-card-hover);
+  border-color: var(--border-active);
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), var(--glow-primary);
+  box-shadow: var(--shadow-lg), var(--glow-primary);
 }
 
 .step-card::before {
@@ -62,19 +63,19 @@
   font-family: var(--font-mono);
   font-size: 2.5rem;
   font-weight: 800;
-  color: rgba(255, 255, 255, 0.05);
+  color: var(--border-input);
   line-height: 1;
   user-select: none;
 }
 
 .step-card:hover .step-number {
-  color: rgba(56, 189, 248, 0.15);
+  color: var(--border-active);
 }
 
 .step-tag {
-  background: rgba(56, 189, 248, 0.1);
-  color: var(--accent-cyan);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: var(--badge-info-bg);
+  color: var(--accent-primary);
+  border: 1px solid var(--badge-info-border);
   padding: 4px 10px;
   border-radius: var(--radius-full);
   font-size: 0.75rem;
@@ -87,23 +88,23 @@
   justify-content: center;
   width: 56px;
   height: 56px;
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--accent-indigo);
+  background: var(--badge-info-bg);
+  color: var(--accent-primary);
   border-radius: 14px;
   margin-bottom: 8px;
 }
 
 .step-card:hover .step-icon-wrapper {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+  background: var(--cta-gradient);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+  box-shadow: var(--cta-shadow);
 }
 
 .step-card h3 {
   font-size: 1.25rem;
   font-weight: 700;
   margin: 0;
-  color: #ffffff;
+  color: var(--text-heading);
 }
 
 .step-card p {

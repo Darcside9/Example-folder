@@ -38,7 +38,7 @@ export default function BrandIconPicker({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
+        backgroundColor: 'var(--bg-modal-backdrop)',
         backdropFilter: 'blur(8px)',
         zIndex: 9999,
         display: 'flex',
@@ -53,10 +53,10 @@ export default function BrandIconPicker({
           width: '100%',
           maxWidth: '680px',
           maxHeight: '88vh',
-          backgroundColor: '#0f172a',
-          border: '1px solid rgba(255, 255, 255, 0.15)',
+          backgroundColor: 'var(--bg-modal)',
+          border: '1px solid var(--border-card)',
           borderRadius: '16px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+          boxShadow: 'var(--shadow-modal)',
           display: 'flex',
           flexDirection: 'column',
           overflow: 'hidden'
@@ -67,19 +67,19 @@ export default function BrandIconPicker({
         <div
           style={{
             padding: '16px 20px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+            borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(to right, #0b0f19, #131b2e)'
+            background: 'var(--bg-input)'
           }}
         >
           <div>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               🔍 Search Authentic Platform Logo
             </h3>
-            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
-              Official brand vector logos rendered on sleek black badges.
+            <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
+              Official brand vector logos automatically adapted for Light &amp; Dark mode.
             </p>
           </div>
           <button
@@ -87,7 +87,7 @@ export default function BrandIconPicker({
             style={{
               background: 'none',
               border: 'none',
-              color: '#94a3b8',
+              color: 'var(--text-muted)',
               fontSize: '22px',
               cursor: 'pointer',
               padding: '4px 8px',

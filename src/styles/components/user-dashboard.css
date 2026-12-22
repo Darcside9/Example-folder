@@ -11,33 +11,35 @@
   position: relative;
 }
 
-/* Sidebar Dimming Backdrop for Mobile */
+/* Sidebar Dimming Backdrop for Mobile & Tablet */
 .dashboard-sidebar-backdrop {
   position: fixed;
   inset: 0;
   background: rgba(4, 7, 18, 0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  z-index: 1040;
+  z-index: 1140;
   animation: fadeIn 0.2s ease forwards;
 }
 
-/* Sidebar */
+/* Sidebar — slides cleanly from the RIGHT on Mobile & Tablet (< 1024px) */
 .mtel-sidebar {
   position: fixed;
   top: 0;
-  left: 0;
+  left: auto;
+  right: 0;
   bottom: 0;
-  width: min(280px, 80vw);
+  width: min(280px, 82vw);
   background: #090f22;
-  border-right: 1px solid var(--border-subtle);
-  transform: translateX(-100%);
+  border-left: 1px solid var(--border-subtle);
+  border-right: none;
+  transform: translateX(100%);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1050;
+  z-index: 1150;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.7);
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.5);
 }
 
 .mtel-sidebar.sidebar-mobile-open {
@@ -1067,10 +1069,20 @@
   }
 }
 
-/* Full Desktop Enhancements (>= 1024px): Permanent sidebar and desktop topbar */
+.desktop-dash-topbar {
+  display: none;
+}
+
+/* Full Desktop Enhancements (>= 1024px): Permanent left sidebar and desktop topbar */
 @media (min-width: 1024px) {
   .mtel-sidebar {
+    left: 0;
+    right: auto;
+    border-left: none;
+    border-right: 1px solid var(--border-subtle);
     transform: translateX(0);
+    z-index: 100;
+    box-shadow: 12px 0 40px rgba(0, 0, 0, 0.35);
   }
 
   .mtel-main-content {
@@ -1690,4 +1702,360 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 3px 10px;
   border-radius: 6px;
+}
+
+/* Mobile & Tablet right-side wrapper for standalone ThemeToggle + Balance Pill */
+.mobile-dash-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   LIGHT MODE — User Dashboard Frosted White & Sky-Blue Overrides
+   ========================================================================== */
+[data-theme="light"] .mtel-dashboard-layout {
+  background: transparent;
+  color: #0b1528;
+}
+
+[data-theme="light"] .mtel-sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 12px 0 40px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .dashboard-sidebar-backdrop {
+  background: rgba(15, 23, 42, 0.42);
+}
+
+[data-theme="light"] .brand-chris {
+  color: #0b1528;
+}
+
+[data-theme="light"] .sidebar-balance-box {
+  background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+  border-color: rgba(0, 102, 255, 0.16);
+}
+
+[data-theme="light"] .balance-currency-val {
+  color: #0b1528;
+}
+
+[data-theme="light"] .btn-topup-gradient {
+  background: var(--cta-gradient);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+}
+
+[data-theme="light"] .sidebar-nav-item {
+  color: #475569;
+}
+
+[data-theme="light"] .sidebar-nav-item:hover {
+  background: #f1f6fe;
+  color: #0b1528;
+}
+
+[data-theme="light"] .sidebar-nav-item.active {
+  background: #e6f1ff;
+  color: #0066ff;
+  border-left-color: #0066ff;
+  font-weight: 700;
+}
+
+[data-theme="light"] .mobile-dash-header {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .mobile-balance-pill {
+  background: var(--cta-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.24);
+}
+
+[data-theme="light"] .desktop-dash-topbar {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .breadcrumb-current,
+[data-theme="light"] .dash-col-title,
+[data-theme="light"] .services-panel-heading,
+[data-theme="light"] .info-box-header {
+  color: #0b1528;
+}
+
+[data-theme="light"] .btn-back-website,
+[data-theme="light"] .user-pill-indicator {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0b1528;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .btn-back-website:hover {
+  border-color: rgba(0, 102, 255, 0.3);
+  color: #0066ff;
+}
+
+[data-theme="light"] .user-pill-role {
+  background: #e6f1ff;
+  color: #0066ff;
+}
+
+[data-theme="light"] .info-guideline-box,
+[data-theme="light"] .active-rentals-panel,
+[data-theme="light"] .services-selector-panel,
+[data-theme="light"] .dash-settings-card,
+[data-theme="light"] .dash-history-card,
+[data-theme="light"] .dash-news-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(37, 99, 235, 0.12);
+  box-shadow: var(--shadow-card);
+  color: #0b1528;
+}
+
+[data-theme="light"] .info-bullet-list {
+  color: #475569;
+}
+
+[data-theme="light"] .rentals-data-table thead th {
+  background: #f1f6fe;
+  color: #475569;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .rentals-data-table tbody td {
+  color: #0b1528;
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .rentals-data-table tbody tr:hover {
+  background: rgba(0, 102, 255, 0.03);
+}
+
+[data-theme="light"] .dash-modal-content,
+[data-theme="light"] .topup-modal-card,
+[data-theme="light"] .transfer-modal-card {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.16);
+  color: #0b1528;
+  box-shadow: var(--shadow-modal);
+}
+
+[data-theme="light"] .dash-modal-content input,
+[data-theme="light"] .dash-modal-content select,
+[data-theme="light"] .dash-modal-content textarea {
+  background: #f1f6fe;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0b1528;
+}
+
+[data-theme="light"] .dash-region-banner {
+  background: linear-gradient(135deg, #ffffff, #eaf3ff);
+  border-color: rgba(0, 102, 255, 0.18);
+}
+
+[data-theme="light"] .other-regions-tag {
+  color: #475569;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+/* ==========================================================================
+   LIGHT MODE — Complete Modals, Top-Up, Transfer, Headings & Input Fixes
+   ========================================================================== */
+[data-theme="light"] .modal-backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+[data-theme="light"] .modal-container {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.16);
+  color: #0b1528;
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.22);
+}
+
+[data-theme="light"] .modal-header {
+  background: #f6faff;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .modal-header h3,
+[data-theme="light"] .modal-title-group h3 {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .modal-title-group p {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .modal-close-btn {
+  color: #334155 !important;
+  background: rgba(15, 23, 42, 0.06);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-theme="light"] .modal-close-btn:hover {
+  background: rgba(15, 23, 42, 0.12);
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .topup-amt-pill {
+  background: #f4f8ff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .topup-amt-pill:hover {
+  background: #e6f1ff !important;
+  border-color: rgba(0, 102, 255, 0.35) !important;
+  color: #0066ff !important;
+}
+
+[data-theme="light"] .topup-amt-pill.active {
+  background: #e6f9ed !important;
+  border-color: #16a34a !important;
+  color: #15803d !important;
+  font-weight: 700;
+}
+
+[data-theme="light"] .topup-summary-box {
+  background: #f4f8ff !important;
+  border-color: rgba(37, 99, 235, 0.14) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .summary-row {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .summary-row strong {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .total-row {
+  border-top-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .total-amount {
+  color: #15803d !important;
+}
+
+[data-theme="light"] .currency-symbol {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .custom-topup-input,
+[data-theme="light"] .modal-select,
+[data-theme="light"] .modal-body input,
+[data-theme="light"] .modal-body select,
+[data-theme="light"] .modal-body textarea {
+  background: #f1f6fe !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .custom-topup-input::placeholder,
+[data-theme="light"] .modal-select::placeholder {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .custom-topup-input:focus,
+[data-theme="light"] .modal-select:focus {
+  background: #ffffff !important;
+  border-color: #0066ff !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12) !important;
+}
+
+[data-theme="light"] .modal-form-group label,
+[data-theme="light"] .custom-topup-row .input-hint {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .user-pill-email {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .dash-sub-header h2,
+[data-theme="light"] .dash-sub-view h2,
+[data-theme="light"] .dash-sub-view h3,
+[data-theme="light"] .dash-sub-view h4,
+[data-theme="light"] .settings-card h3,
+[data-theme="light"] .history-card h3,
+[data-theme="light"] .news-card h3,
+[data-theme="light"] .account-overview-banner strong,
+[data-theme="light"] .overview-val {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .dash-sub-header p,
+[data-theme="light"] .dash-sub-view .sub-desc {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .account-overview-banner,
+[data-theme="light"] .settings-card,
+[data-theme="light"] .security-card,
+[data-theme="light"] .history-section-card,
+[data-theme="light"] .news-update-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(37, 99, 235, 0.12) !important;
+  color: #0b1528 !important;
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .btn-service-filter {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #475569;
+}
+
+[data-theme="light"] .btn-service-filter.active {
+  background: var(--cta-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+[data-theme="light"] .mobile-brand-title {
+  color: #0b1528;
+}
+
+[data-theme="light"] .mobile-dash-header {
+  gap: 8px;
+  padding: 10px 14px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1023px) {
+  .mtel-main-content {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  .mobile-dash-header {
+    gap: 8px;
+    padding: 10px 14px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mobile-brand-title {
+    min-width: 0;
+    font-size: 0.98rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

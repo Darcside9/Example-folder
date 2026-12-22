@@ -4,7 +4,7 @@
 
 .metrics-trust-section {
   padding: 48px 16px;
-  background: var(--bg-surface);
+  background: var(--bg-secondary);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
   box-sizing: border-box;
@@ -25,24 +25,24 @@
   align-items: center;
   text-align: center;
   padding: 24px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
 }
 
 .stat-counter-number {
   font-size: 2.5rem;
   font-weight: 800;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   line-height: 1;
   margin-bottom: 8px;
-  text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
 }
 
 .stat-counter-label {
   font-size: 1rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-heading);
   margin-bottom: 4px;
 }
 
@@ -71,19 +71,18 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: var(--badge-info-bg);
+  border: 1px solid var(--badge-info-border);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
-  box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.05);
 }
 
 .trust-pillar-card h4 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-heading);
   margin: 0 0 12px 0;
 }
 

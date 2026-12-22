@@ -237,6 +237,78 @@ const EMOJI_AND_ALIAS_MAP = {
 };
 
 /**
+ * Returns theme-aware Light Mode tile styling for any brand entry.
+ * Mirrors the Chris Shopper Light Mode mockup: solid brand tiles for major
+ * social/messaging apps, and crisp frosted sky-white tiles for utility/cloud apps.
+ */
+const LIGHT_BRAND_STYLES = {
+  // Solid vibrant tiles matching the Light Mode reference
+  facebook: { bg: '#1877F2', color: '#FFFFFF', border: 'rgba(24, 119, 242, 0.2)', shadow: '0 6px 14px rgba(24, 119, 242, 0.25)' },
+  instagram: { bg: 'linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)', color: '#FFFFFF', border: 'rgba(220, 39, 67, 0.2)', shadow: '0 6px 14px rgba(220, 39, 67, 0.25)' },
+  tiktok: { bg: '#0B0F19', color: '#FFFFFF', border: 'rgba(11, 15, 25, 0.16)', shadow: '0 6px 14px rgba(11, 15, 25, 0.22)' },
+  x: { bg: '#0B0F19', color: '#FFFFFF', border: 'rgba(11, 15, 25, 0.16)', shadow: '0 6px 14px rgba(11, 15, 25, 0.22)' },
+  reddit: { bg: '#FF4500', color: '#FFFFFF', border: 'rgba(255, 69, 0, 0.2)', shadow: '0 6px 14px rgba(255, 69, 0, 0.24)' },
+  youtube: { bg: '#FF0000', color: '#FFFFFF', border: 'rgba(255, 0, 0, 0.2)', shadow: '0 6px 14px rgba(255, 0, 0, 0.22)' },
+  whatsapp: { bg: '#25D366', color: '#FFFFFF', border: 'rgba(37, 211, 102, 0.25)', shadow: '0 6px 14px rgba(37, 211, 102, 0.26)' },
+  telegram: { bg: 'linear-gradient(135deg, #37aee2 0%, #1e96c8 100%)', color: '#FFFFFF', border: 'rgba(30, 150, 200, 0.22)', shadow: '0 6px 14px rgba(30, 150, 200, 0.24)' },
+  discord: { bg: '#5865F2', color: '#FFFFFF', border: 'rgba(88, 101, 242, 0.22)', shadow: '0 6px 14px rgba(88, 101, 242, 0.24)' },
+  signal: { bg: '#3A76F0', color: '#FFFFFF', border: 'rgba(58, 118, 240, 0.22)', shadow: '0 6px 14px rgba(58, 118, 240, 0.24)' },
+  viber: { bg: '#7360F2', color: '#FFFFFF', border: 'rgba(115, 96, 242, 0.22)', shadow: '0 6px 14px rgba(115, 96, 242, 0.24)' },
+  snapchat: { bg: '#FFFC00', color: '#0B0F19', border: 'rgba(202, 198, 0, 0.35)', shadow: '0 6px 14px rgba(234, 179, 8, 0.22)' },
+  linkedin: { bg: '#0A66C2', color: '#FFFFFF', border: 'rgba(10, 102, 194, 0.22)', shadow: '0 6px 14px rgba(10, 102, 194, 0.22)' },
+  pinterest: { bg: '#E60023', color: '#FFFFFF', border: 'rgba(230, 0, 35, 0.2)', shadow: '0 6px 14px rgba(230, 0, 35, 0.22)' },
+  bluesky: { bg: '#1185FE', color: '#FFFFFF', border: 'rgba(17, 133, 254, 0.2)', shadow: '0 6px 14px rgba(17, 133, 254, 0.22)' },
+  mastodon: { bg: '#6364FF', color: '#FFFFFF', border: 'rgba(99, 100, 255, 0.2)', shadow: '0 6px 14px rgba(99, 100, 255, 0.22)' },
+  tinder: { bg: 'linear-gradient(135deg, #ff6b6b 0%, #fe3c72 100%)', color: '#FFFFFF', border: 'rgba(254, 60, 114, 0.22)', shadow: '0 6px 14px rgba(254, 60, 114, 0.24)' },
+  match: { bg: '#ED1C24', color: '#FFFFFF', border: 'rgba(237, 28, 36, 0.22)', shadow: '0 6px 14px rgba(237, 28, 36, 0.2)' },
+  okcupid: { bg: '#0070CD', color: '#FFFFFF', border: 'rgba(0, 112, 205, 0.22)', shadow: '0 6px 14px rgba(0, 112, 205, 0.2)' },
+  badoo: { bg: '#783BF9', color: '#FFFFFF', border: 'rgba(120, 59, 249, 0.22)', shadow: '0 6px 14px rgba(120, 59, 249, 0.22)' },
+  netflix: { bg: '#111827', color: '#E50914', border: 'rgba(17, 24, 39, 0.14)', shadow: '0 6px 14px rgba(17, 24, 39, 0.18)' },
+  spotify: { bg: '#1DB954', color: '#FFFFFF', border: 'rgba(29, 185, 84, 0.22)', shadow: '0 6px 14px rgba(29, 185, 84, 0.22)' },
+  twitch: { bg: '#9146FF', color: '#FFFFFF', border: 'rgba(145, 70, 255, 0.22)', shadow: '0 6px 14px rgba(145, 70, 255, 0.24)' },
+  kick: { bg: '#0B0F19', color: '#53FC18', border: 'rgba(11, 15, 25, 0.16)', shadow: '0 6px 14px rgba(11, 15, 25, 0.2)' },
+  cashapp: { bg: '#00D632', color: '#FFFFFF', border: 'rgba(0, 214, 50, 0.22)', shadow: '0 6px 14px rgba(0, 214, 50, 0.22)' },
+  stripe: { bg: '#635BFF', color: '#FFFFFF', border: 'rgba(99, 91, 255, 0.22)', shadow: '0 6px 14px rgba(99, 91, 255, 0.22)' },
+  coinbase: { bg: '#0052FF', color: '#FFFFFF', border: 'rgba(0, 82, 255, 0.22)', shadow: '0 6px 14px rgba(0, 82, 255, 0.22)' },
+  binance: { bg: '#181A20', color: '#F3BA2F', border: 'rgba(24, 26, 32, 0.16)', shadow: '0 6px 14px rgba(24, 26, 32, 0.18)' },
+  yahoo: { bg: '#6001D2', color: '#FFFFFF', border: 'rgba(96, 1, 210, 0.2)', shadow: '0 6px 14px rgba(96, 1, 210, 0.2)' },
+
+  // Frosted white / sky-tinted tiles matching iCloud in the reference
+  icloud: { bg: 'linear-gradient(180deg, #ffffff 0%, #eaf4ff 100%)', color: '#1D8BF1', border: 'rgba(29, 139, 241, 0.2)', shadow: '0 6px 14px rgba(29, 139, 241, 0.14)' },
+  apple: { bg: '#FFFFFF', color: '#0B1528', border: 'rgba(15, 23, 42, 0.1)', shadow: '0 5px 12px rgba(15, 23, 42, 0.08)' },
+  github: { bg: '#FFFFFF', color: '#0B1528', border: 'rgba(15, 23, 42, 0.1)', shadow: '0 5px 12px rgba(15, 23, 42, 0.08)' },
+  notion: { bg: '#FFFFFF', color: '#0B1528', border: 'rgba(15, 23, 42, 0.1)', shadow: '0 5px 12px rgba(15, 23, 42, 0.08)' },
+  roblox: { bg: '#FFFFFF', color: '#0B1528', border: 'rgba(15, 23, 42, 0.1)', shadow: '0 5px 12px rgba(15, 23, 42, 0.08)' },
+  epicgames: { bg: '#FFFFFF', color: '#0B1528', border: 'rgba(15, 23, 42, 0.1)', shadow: '0 5px 12px rgba(15, 23, 42, 0.08)' },
+  google: { bg: '#FFFFFF', color: '#4285F4', border: 'rgba(66, 133, 244, 0.18)', shadow: '0 5px 14px rgba(66, 133, 244, 0.12)' },
+  gmail: { bg: '#FFFFFF', color: '#EA4335', border: 'rgba(234, 67, 53, 0.16)', shadow: '0 5px 14px rgba(234, 67, 53, 0.12)' },
+  microsoft: { bg: '#FFFFFF', color: '#00A4EF', border: 'rgba(0, 164, 239, 0.18)', shadow: '0 5px 14px rgba(0, 164, 239, 0.12)' },
+  openai: { bg: '#FFFFFF', color: '#10A37F', border: 'rgba(16, 163, 127, 0.18)', shadow: '0 5px 14px rgba(16, 163, 127, 0.14)' },
+  paypal: { bg: '#FFFFFF', color: '#00457C', border: 'rgba(0, 69, 124, 0.16)', shadow: '0 5px 14px rgba(0, 69, 124, 0.12)' },
+  amazon: { bg: '#FFFFFF', color: '#FF9900', border: 'rgba(255, 153, 0, 0.2)', shadow: '0 5px 14px rgba(255, 153, 0, 0.14)' },
+  ebay: { bg: '#FFFFFF', color: '#E53238', border: 'rgba(229, 50, 56, 0.16)', shadow: '0 5px 14px rgba(229, 50, 56, 0.12)' },
+  other: { bg: 'linear-gradient(180deg, #ffffff 0%, #eef5ff 100%)', color: '#0066FF', border: 'rgba(0, 102, 255, 0.18)', shadow: '0 5px 14px rgba(0, 102, 255, 0.12)' },
+  generic_shield: { bg: 'linear-gradient(180deg, #ffffff 0%, #eef5ff 100%)', color: '#0066FF', border: 'rgba(0, 102, 255, 0.18)', shadow: '0 5px 14px rgba(0, 102, 255, 0.12)' },
+  generic_globe: { bg: 'linear-gradient(180deg, #ffffff 0%, #eef5ff 100%)', color: '#2563EB', border: 'rgba(37, 99, 235, 0.16)', shadow: '0 5px 14px rgba(37, 99, 235, 0.12)' },
+};
+
+export function getLightBrandStyle(brand) {
+  if (!brand) {
+    return { bg: '#FFFFFF', color: '#0066FF', border: 'rgba(15, 23, 42, 0.1)', shadow: '0 5px 12px rgba(15, 23, 42, 0.08)' };
+  }
+  const preset = LIGHT_BRAND_STYLES[brand.id];
+  if (preset) return preset;
+
+  const isPureWhite = !brand.color || brand.color.toUpperCase() === '#FFFFFF' || brand.color.toUpperCase() === '#FFF';
+  return {
+    bg: '#FFFFFF',
+    color: isPureWhite ? '#0B1528' : brand.color,
+    border: 'rgba(15, 23, 42, 0.1)',
+    shadow: '0 5px 12px rgba(15, 23, 42, 0.08)',
+  };
+}
+
+/**
  * Resolves an icon key, emoji, or title into a BRAND_ICONS entry.
  */
 export function resolveBrandIcon(iconKeyOrTitle) {

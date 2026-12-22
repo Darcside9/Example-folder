@@ -11,26 +11,117 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('cs_theme_preference');
+          var theme = (saved === 'light' || saved === 'dark')
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <style>
+      .cs-initial-splash {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 50% 45%, #0c1630 0%, #060b19 60%, #03050c 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #ffffff;
+        z-index: 999999;
+        padding: 16px;
+      }
+      .cs-initial-splash-icon {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+        margin-bottom: 18px;
+      }
+      .cs-initial-splash-title {
+        font-size: clamp(1.6rem, 6vw, 2.4rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+      }
+      .cs-initial-splash-accent {
+        background: linear-gradient(135deg, #38bdf8, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .cs-initial-splash-track {
+        width: 120px;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 99px;
+        overflow: hidden;
+        position: relative;
+      }
+      .cs-initial-splash-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 50%;
+        background: linear-gradient(90deg, transparent, #38bdf8, #a855f7, transparent);
+        animation: csInitialPulse 1.2s infinite ease-in-out;
+      }
+      html[data-theme="light"] .cs-initial-splash {
+        background:
+          radial-gradient(ellipse 80% 60% at 85% 10%, rgba(56, 152, 255, 0.22), transparent 65%),
+          radial-gradient(ellipse 70% 50% at 10% 90%, rgba(0, 102, 255, 0.14), transparent 65%),
+          linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+        color: #0b1528;
+      }
+      html[data-theme="light"] .cs-initial-splash-icon {
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(0, 102, 255, 0.18);
+        box-shadow: 0 12px 30px rgba(0, 102, 255, 0.15);
+      }
+      html[data-theme="light"] .cs-initial-splash-accent {
+        background: linear-gradient(135deg, #0066ff, #1a8cff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      html[data-theme="light"] .cs-initial-splash-track {
+        background: rgba(0, 102, 255, 0.12);
+      }
+      html[data-theme="light"] .cs-initial-splash-bar {
+        background: linear-gradient(90deg, transparent, #0066ff, #38bdf8, transparent);
+      }
+      @keyframes csInitialPulse {
+        0% { left: -50%; width: 40%; }
+        100% { left: 110%; width: 40%; }
+      }
+    </style>
   </head>
   <body>
     <div id="root">
-      <div style="position:fixed;inset:0;background:radial-gradient(circle at 50% 45%, #0c1630 0%, #060b19 60%, #03050c 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:'Outfit',-apple-system,BlinkMacSystemFont,sans-serif;color:#fff;z-index:999999;padding:16px;">
-        <div style="width:62px;height:62px;border-radius:18px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);display:grid;place-items:center;box-shadow:0 0 30px rgba(56,189,248,0.3);margin-bottom:18px;">
+      <div class="cs-initial-splash">
+        <div class="cs-initial-splash-icon">
           <img src="/logo.svg" alt="Chris Shopper" style="width:44px;height:44px;object-fit:contain;" />
         </div>
-        <div style="font-size:clamp(1.6rem, 6vw, 2.4rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;display:flex;align-items:center;">
-          <span>Chris&nbsp;</span><span style="background:linear-gradient(135deg, #38bdf8, #a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Shopper</span>
+        <div class="cs-initial-splash-title">
+          <span>Chris&nbsp;</span><span class="cs-initial-splash-accent">Shopper</span>
         </div>
-        <div style="width:120px;height:3px;background:rgba(255,255,255,0.1);border-radius:99px;overflow:hidden;position:relative;">
-          <div style="position:absolute;top:0;left:0;height:100%;width:50%;background:linear-gradient(90deg, transparent, #38bdf8, #a855f7, transparent);animation:csInitialPulse 1.2s infinite ease-in-out;"></div>
+        <div class="cs-initial-splash-track">
+          <div class="cs-initial-splash-bar"></div>
         </div>
       </div>
-      <style>
-        @keyframes csInitialPulse {
-          0% { left: -50%; width: 40%; }
-          100% { left: 110%; width: 40%; }
-        }
-      </style>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

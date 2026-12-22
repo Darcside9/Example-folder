@@ -27,13 +27,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  background: var(--badge-info-bg);
+  border: 1px solid var(--badge-info-border);
   border-radius: var(--radius-full);
   padding: 6px 14px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent-cyan);
+  color: var(--accent-primary);
   margin-bottom: 16px;
 }
 

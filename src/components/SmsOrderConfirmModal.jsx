@@ -39,10 +39,10 @@ export default function SmsOrderConfirmModal({
           <div className="modal-title-group">
             <span className="modal-icon" style={{ fontSize: '1.4rem' }}>{countryFlag}</span>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#f8fafc' }}>
+              <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text-heading)' }}>
                 Order Summary • SMS Line
               </h3>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                 Review verification specifications before renting
               </p>
             </div>
@@ -68,8 +68,8 @@ export default function SmsOrderConfirmModal({
               justifyContent: 'space-between',
               padding: '14px 18px',
               borderRadius: '12px',
-              background: 'rgba(30, 41, 59, 0.7)',
-              border: '1px solid rgba(56, 189, 248, 0.25)',
+              background: 'var(--bg-input)',
+              border: '1px solid var(--border-active)',
               marginBottom: '16px'
             }}
           >
@@ -77,15 +77,15 @@ export default function SmsOrderConfirmModal({
               <BrandIcon name={service.name} iconKey={service.icon || service.id} size={36} />
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <strong style={{ fontSize: '1.05rem', color: '#f8fafc' }}>{service.name}</strong>
+                  <strong style={{ fontSize: '1.05rem', color: 'var(--text-heading)' }}>{service.name}</strong>
                   {service.tigerCode && (
                     <span 
                       style={{ 
                         fontSize: '0.7rem', 
                         padding: '1px 6px', 
                         borderRadius: '4px', 
-                        background: 'rgba(56, 189, 248, 0.2)', 
-                        color: '#38bdf8', 
+                        background: 'var(--badge-info-bg)', 
+                        color: 'var(--accent-primary)', 
                         fontWeight: 700 
                       }}
                     >
@@ -93,15 +93,15 @@ export default function SmsOrderConfirmModal({
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                   {countryFlag} {countryName} ({countryDial}) • Speed {service.carrierSpeed || '< 3s'}
                 </div>
               </div>
             </div>
 
             <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase' }}>Rent Cost</div>
-              <strong style={{ fontSize: '1.25rem', color: '#38bdf8', fontWeight: 800 }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Rent Cost</div>
+              <strong style={{ fontSize: '1.25rem', color: 'var(--accent-primary)', fontWeight: 800 }}>
                 {siteConfig.formatNaira(price)}
               </strong>
             </div>
@@ -111,8 +111,8 @@ export default function SmsOrderConfirmModal({
           <div 
             className="confirm-specs-list"
             style={{
-              background: 'rgba(15, 23, 42, 0.6)',
-              border: '1px solid rgba(148, 163, 184, 0.12)',
+              background: 'var(--bg-input)',
+              border: '1px solid var(--border-subtle)',
               borderRadius: '10px',
               padding: '12px 16px',
               marginBottom: '16px',

@@ -57,9 +57,9 @@
   color: var(--text-secondary);
 }
 
-.country-pill.active .country-name {
-  color: #fff;
-}
+  .country-pill.active .country-name {
+    color: var(--text-heading);
+  }
 
 .country-badge {
   background: rgba(255, 255, 255, 0.1);
@@ -387,6 +387,143 @@
     text-align: left;
     padding: 32px;
   }
+}
+
+/* Light Mode — Pricing Catalog Overrides */
+[data-theme="light"] .country-pill,
+[data-theme="light"] .category-pill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #475569;
+}
+
+[data-theme="light"] .country-pill.active,
+[data-theme="light"] .category-pill.active {
+  background: var(--cta-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+[data-theme="light"] .country-pill.active .country-name {
+  color: #ffffff;
+}
+
+[data-theme="light"] .country-pill.active .country-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+[data-theme="light"] .country-name {
+  color: #0b1528;
+}
+
+[data-theme="light"] .search-input {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0b1528;
+}
+
+[data-theme="light"] .search-input:focus {
+  border-color: #0066ff;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+}
+
+[data-theme="light"] .clear-search-btn:hover {
+  color: #0b1528;
+}
+
+[data-theme="light"] .catalog-meta-bar {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(37, 99, 235, 0.12);
+  color: #475569;
+}
+
+[data-theme="light"] .meta-auto-refund {
+  color: #0b1528;
+}
+
+[data-theme="light"] .pricing-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(37, 99, 235, 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .pricing-card-active {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
+  border-color: rgba(0, 102, 255, 0.28);
+}
+
+[data-theme="light"] .pricing-title-group h3,
+[data-theme="light"] .pricing-footer-copy h4 {
+  color: #0b1528;
+}
+
+[data-theme="light"] .price {
+  color: #0066ff;
+}
+
+[data-theme="light"] .pricing-country-tag,
+[data-theme="light"] .estimated-tag {
+  background: #eef4ff;
+  color: #475569;
+}
+
+[data-theme="light"] .badge-active {
+  background: #e6f9ed;
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+[data-theme="light"] .pricing-footer {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(0, 102, 255, 0.18);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .members-only-gate {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.2), rgba(56, 189, 248, 0.22));
+  box-shadow: 0 20px 50px -10px rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .gate-card-box {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(37, 99, 235, 0.14);
+}
+
+[data-theme="light"] .gate-icon-badge {
+  background: linear-gradient(135deg, #e6f1ff, #dbeafe);
+  border-color: rgba(0, 102, 255, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 102, 255, 0.12);
+}
+
+[data-theme="light"] .gate-title {
+  color: #0b1528;
+}
+
+[data-theme="light"] .gate-desc,
+[data-theme="light"] .gate-perk-item {
+  color: #475569;
+}
+
+[data-theme="light"] .usa-exclusive-banner {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), #eaf3ff);
+  border-color: rgba(0, 102, 255, 0.18);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .usa-banner-title-row h4 {
+  color: #0b1528;
+}
+
+[data-theme="light"] .usa-banner-desc {
+  color: #475569;
+}
+
+[data-theme="light"] .no-results-box {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.15);
+  color: #475569;
 }
 
 /* ==========================================================================

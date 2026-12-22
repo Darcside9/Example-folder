@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BUTTONS
+   BUTTONS & THEME TOGGLE
    ========================================================================== */
 
 .btn {
@@ -12,10 +12,11 @@
   border-radius: var(--radius-full);
   padding: 12px 24px;
   border: none;
+  cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   touch-action: manipulation;
-  min-height: 44px; /* Phase 5: Accessibility - Ensure minimum tap target */
+  min-height: 44px;
 }
 
 .btn:hover {
@@ -27,26 +28,26 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+  background: var(--cta-gradient);
   color: #ffffff;
-  box-shadow: var(--glow-btn);
+  box-shadow: var(--cta-shadow);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.5), 0 0 20px rgba(56, 189, 248, 0.35);
+  box-shadow: var(--cta-shadow-hover);
+  color: #ffffff;
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--bg-pill);
   color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-input);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--bg-pill-hover);
+  border-color: var(--border-active);
 }
 
 .btn-ghost {
@@ -59,7 +60,7 @@
 
 .btn-ghost:hover {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-pill);
 }
 
 .btn-lg {
@@ -71,7 +72,7 @@
 .btn-sm {
   padding: 8px 18px;
   font-size: 0.88rem;
-  min-height: 36px; /* exception for dense UI */
+  min-height: 36px;
 }
 
 .btn-full {
@@ -85,22 +86,94 @@
   width: 100%;
   padding: 12px 20px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  background: rgba(56, 189, 248, 0.06);
-  color: var(--accent-cyan);
+  border: 1px solid var(--border-active);
+  background: var(--badge-info-bg);
+  color: var(--accent-primary);
   font-weight: 600;
   transition: all 0.25s ease;
   min-height: 44px;
 }
 
 .btn-outline-card:hover {
-  background: rgba(56, 189, 248, 0.15);
-  border-color: var(--accent-cyan);
+  background: var(--cta-gradient);
+  border-color: transparent;
   color: #ffffff;
 }
 
 .btn-soon {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.15);
+  background: var(--bg-pill);
+  border: 1px dashed var(--border-input);
   color: var(--text-muted);
+}
+
+/* ==========================================================================
+   STANDALONE THEME TOGGLE BUTTON
+   ========================================================================== */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-input);
+  color: var(--icon-ui-default);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.28s var(--spring-bouncy), background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--bg-pill-hover);
+  border-color: var(--border-active);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.96);
+}
+
+.theme-toggle-btn.is-dark .theme-toggle-icon {
+  color: #fbbf24;
+}
+
+.theme-toggle-btn.is-light .theme-toggle-icon {
+  color: #0b1528;
+}
+
+.theme-toggle-btn.is-light:hover .theme-toggle-icon {
+  color: #0066ff;
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.theme-toggle-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.theme-toggle-pill {
+  padding: 0 14px;
+}
+
+[data-theme="light"] .theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .theme-toggle-btn:hover {
+  border-color: rgba(0, 102, 255, 0.3);
+  background: #ffffff;
 }

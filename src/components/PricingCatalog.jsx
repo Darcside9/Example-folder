@@ -76,7 +76,7 @@ export default function PricingCatalog({ onSelectPlan, onNotifySoon }) {
   const activeCount = mergedPlans.filter((p) => p.isActive).length;
 
   return (
-    <section id="pricing" className="section pricing-section reveal-on-scroll">
+    <section id="pricing" className="section pricing-section">
       <div className="section-heading text-center">
         <span className="eyebrow">Service Catalog &amp; Rates</span>
         <h2>SMS Verification Pricing</h2>

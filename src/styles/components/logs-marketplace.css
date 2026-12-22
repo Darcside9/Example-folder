@@ -1557,3 +1557,190 @@
   font-weight: 700;
 }
 
+/* ==========================================================================
+   LIGHT MODE — Logs Marketplace Frosted White & Royal Blue Overrides
+   ========================================================================== */
+[data-theme="light"] .logs-badge-pill {
+  background: #e6f1ff;
+  border-color: rgba(0, 102, 255, 0.22);
+  color: #0066ff;
+}
+
+[data-theme="light"] .logs-header-title {
+  color: #0b1528;
+}
+
+[data-theme="light"] .logs-header-desc {
+  color: #475569;
+}
+
+[data-theme="light"] .logs-platform-pill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #475569;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .logs-platform-pill:hover {
+  background: #eef5ff;
+  color: #0066ff;
+  border-color: rgba(0, 102, 255, 0.28);
+}
+
+[data-theme="light"] .logs-platform-pill.active {
+  background: var(--cta-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 14px rgba(0, 102, 255, 0.24);
+}
+
+[data-theme="light"] .logs-search-wrapper,
+[data-theme="light"] .logs-search-box,
+[data-theme="light"] .logs-search-input {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0b1528;
+}
+
+[data-theme="light"] .logs-search-input:focus {
+  border-color: #0066ff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+}
+
+[data-theme="light"] .accszone-category-block {
+  background: transparent;
+}
+
+[data-theme="light"] .accszone-category-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(37, 99, 235, 0.13);
+  color: #0b1528;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(0, 102, 255, 0.05);
+}
+
+[data-theme="light"] .accszone-category-header:hover {
+  background: #ffffff;
+  border-color: rgba(0, 102, 255, 0.32);
+}
+
+[data-theme="light"] .accszone-category-header.is-expanded {
+  background: #f5f9ff;
+  border-color: rgba(0, 102, 255, 0.38);
+}
+
+[data-theme="light"] .accszone-cat-title {
+  color: #0b1528;
+}
+
+[data-theme="light"] .accszone-cat-badge.has-stock {
+  background: #e6f9ed;
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.25);
+}
+
+[data-theme="light"] .accszone-cat-badge.no-stock {
+  background: #f1f5f9;
+  color: #64748b;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .accszone-chevron {
+  color: #475569;
+}
+
+[data-theme="light"] .accszone-items-inner {
+  background: #f6faff;
+  border-color: rgba(37, 99, 235, 0.12);
+}
+
+[data-theme="light"] .accszone-item-row,
+[data-theme="light"] .accszone-subtype-row,
+[data-theme="light"] .logs-item-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.09);
+  color: #0b1528;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .accszone-item-title,
+[data-theme="light"] .accszone-subtype-title {
+  color: #0b1528;
+}
+
+[data-theme="light"] .accszone-item-meta,
+[data-theme="light"] .accszone-subtype-meta,
+[data-theme="light"] .accszone-item-desc {
+  color: #475569;
+}
+
+[data-theme="light"] .accszone-price-val,
+[data-theme="light"] .accszone-item-price {
+  color: #0066ff;
+}
+
+[data-theme="light"] .accszone-stock-pill {
+  background: #e6f9ed;
+  color: #15803d;
+  border-color: rgba(22, 163, 74, 0.22);
+}
+
+[data-theme="light"] .logs-modal-backdrop,
+[data-theme="light"] .account-select-backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+[data-theme="light"] .logs-modal-content,
+[data-theme="light"] .account-select-modal,
+[data-theme="light"] .delivery-modal-card,
+[data-theme="light"] .bulk-directive-modal {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.16);
+  color: #0b1528;
+  box-shadow: var(--shadow-modal);
+}
+
+[data-theme="light"] .account-select-header,
+[data-theme="light"] .account-select-footer,
+[data-theme="light"] .delivery-modal-header {
+  background: #f6faff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .account-select-title,
+[data-theme="light"] .delivery-modal-title,
+[data-theme="light"] .account-option-username {
+  color: #0b1528;
+}
+
+[data-theme="light"] .account-option-row,
+[data-theme="light"] .credential-field-box {
+  background: #f4f8ff;
+  border-color: rgba(37, 99, 235, 0.12);
+  color: #0b1528;
+}
+
+[data-theme="light"] .account-option-row.is-selected {
+  background: #e6f1ff;
+  border-color: #0066ff;
+}
+
+[data-theme="light"] .qty-pill {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #475569;
+}
+
+[data-theme="light"] .qty-pill.active,
+[data-theme="light"] .qty-pill:hover {
+  background: #e6f1ff;
+  border-color: #0066ff;
+  color: #0066ff;
+}
+
+[data-theme="light"] .logs-auth-gate-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(37, 99, 235, 0.14);
+  box-shadow: var(--shadow-card);
+  color: #0b1528;
+}
+

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -10,10 +10,6 @@ import TrustMetrics from './components/TrustMetrics';
 import FaqSection from './components/FaqSection';
 import SupportSection from './components/SupportSection';
 import Footer from './components/Footer';
-import QuickOrderModal from './components/QuickOrderModal';
-import AuthView from './components/AuthView';
-import UserDashboard from './components/UserDashboard';
-import AdminDashboard from './components/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import LoadingScreen from './components/LoadingScreen';
@@ -21,11 +17,17 @@ import { siteConfig } from './data/siteConfig';
 import { useAuth } from './lib/AuthContext';
 import { useScrollReveal } from './hooks/useScrollReveal';
 
+// Route-level code splitting for faster initial homepage load & smoother scrolling
+const QuickOrderModal = lazy(() => import('./components/QuickOrderModal'));
+const AuthView = lazy(() => import('./components/AuthView'));
+const UserDashboard = lazy(() => import('./components/UserDashboard'));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
-  const { currentUser, logout, refreshUser } = useAuth();
+  const { currentUser, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -75,69 +77,73 @@ export default function App() {
         />
       )}
 
-      <Routes>
-        <Route 
-          path="/" 
-          element={
-            <div className="page-shell">
-              <main>
-                <Hero onOpenOrderModal={() => handleOpenOrderModal()} />
-                <TrustMetrics />
-                <HowItWorks />
-                <ServicesSection onSelectService={() => handleOpenOrderModal()} />
-                <LogsMarketplace 
-                  onRequireAuth={() => {
-                    navigate('/auth?mode=signup');
-                    showToast('Please sign up or log in to buy account logs.');
-                  }}
+      <Suspense fallback={<LoadingScreen message="Loading view..." />}>
+        <Routes>
+          <Route 
+            path="/" 
+            element={
+              <div className="page-shell">
+                <main>
+                  <Hero onOpenOrderModal={() => handleOpenOrderModal()} />
+                  <TrustMetrics />
+                  <HowItWorks />
+                  <ServicesSection onSelectService={() => handleOpenOrderModal()} />
+                  <LogsMarketplace 
+                    onRequireAuth={() => {
+                      navigate('/auth?mode=signup');
+                      showToast('Please sign up or log in to buy account logs.');
+                    }}
+                    onShowToast={showToast}
+                  />
+                  <PricingCatalog 
+                    onSelectPlan={(plan) => handleOpenOrderModal(plan)}
+                    onNotifySoon={(serviceName) => showToast(`You'll be notified when ${serviceName} numbers go live!`)}
+                  />
+                  <FaqSection />
+                  <SupportSection />
+                </main>
+                <Footer />
+              </div>
+            } 
+          />
+          <Route 
+            path="/auth" 
+            element={<AuthView />} 
+          />
+          <Route 
+            path="/dashboard" 
+            element={
+              <ProtectedRoute>
+                <UserDashboard
+                  user={currentUser}
+                  onSignOut={handleLogout}
                   onShowToast={showToast}
                 />
-                <PricingCatalog 
-                  onSelectPlan={(plan) => handleOpenOrderModal(plan)}
-                  onNotifySoon={(serviceName) => showToast(`You'll be notified when ${serviceName} numbers go live!`)}
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/admin" 
+            element={
+              <AdminRoute>
+                <AdminDashboard
+                  onShowToast={showToast}
                 />
-                <FaqSection />
-                <SupportSection />
-              </main>
-              <Footer />
-            </div>
-          } 
-        />
-        <Route 
-          path="/auth" 
-          element={<AuthView />} 
-        />
-        <Route 
-          path="/dashboard" 
-          element={
-            <ProtectedRoute>
-              <UserDashboard
-                user={currentUser}
-                onSignOut={handleLogout}
-                onShowToast={showToast}
-              />
-            </ProtectedRoute>
-          } 
-        />
-        <Route 
-          path="/admin" 
-          element={
-            <AdminRoute>
-              <AdminDashboard
-                onShowToast={showToast}
-              />
-            </AdminRoute>
-          } 
-        />
-      </Routes>
+              </AdminRoute>
+            } 
+          />
+        </Routes>
 
-      {/* Interactive Quick Order / Allocation Modal */}
-      <QuickOrderModal
-        isOpen={isModalOpen}
-        onClose={handleCloseOrderModal}
-        initialPlan={selectedPlan}
-        onOrderSuccess={handleOrderSuccess}
-      />
+        {/* Interactive Quick Order / Allocation Modal */}
+        {isModalOpen && (
+          <QuickOrderModal
+            isOpen={isModalOpen}
+            onClose={handleCloseOrderModal}
+            initialPlan={selectedPlan}
+            onOrderSuccess={handleOrderSuccess}
+          />
+        )}
+      </Suspense>
 
       {/* Global Toast Feedback */}
       {toastMessage && (
@@ -147,13 +153,13 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating WhatsApp Support Button (Global across public pages) */}
+      {/* Floating WhatsApp Support Button (Global across public pages; hidden on mobile/tablet via CSS) */}
       {!isWorkstation && (
         <a 
           href={siteConfig.whatsappUrl} 
           target="_blank" 
           rel="noopener noreferrer"
-          className="mtel-floating-support-btn"
+          className="mtel-floating-support-btn public-floating-whatsapp"
           title="Chat on WhatsApp"
           aria-label="Direct WhatsApp Support"
         >

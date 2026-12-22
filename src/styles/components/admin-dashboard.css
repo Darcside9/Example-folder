@@ -3233,5 +3233,236 @@ tr.row-invalid td {
   }
 }
 
+/* ==========================================================================
+   LIGHT MODE — Admin Master Control Panel Overrides
+   ========================================================================== */
+[data-theme="light"] .dashboard-page-wrapper,
+[data-theme="light"] .dashboard-page-wrapper.admin-theme {
+  background: transparent;
+  color: #0b1528;
+}
+
+[data-theme="light"] .dashboard-header-container {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .dash-title-row h2,
+[data-theme="light"] .dash-table-header h3,
+[data-theme="light"] .db-keepalive-title-group h3,
+[data-theme="light"] .tiger-gateway-info h3 {
+  color: #0b1528;
+}
+
+[data-theme="light"] .dash-email-sub,
+[data-theme="light"] .dash-table-header p,
+[data-theme="light"] .db-keepalive-desc,
+[data-theme="light"] .tiger-gateway-info p {
+  color: #475569;
+}
+
+[data-theme="light"] .dash-metric-card,
+[data-theme="light"] .dash-table-card,
+[data-theme="light"] .admin-card,
+[data-theme="light"] .admin-panel-card,
+[data-theme="light"] .db-keepalive-banner,
+[data-theme="light"] .tiger-gateway-banner,
+[data-theme="light"] .dollar-rate-card,
+[data-theme="light"] .bulk-margin-card,
+[data-theme="light"] .num-mobile-card,
+[data-theme="light"] .platform-mgmt-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(37, 99, 235, 0.13) !important;
+  color: #0b1528;
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .db-keepalive-stat,
+[data-theme="light"] .num-metric-box,
+[data-theme="light"] .tiger-stat-pill {
+  background: #f4f8ff;
+  border-color: rgba(37, 99, 235, 0.1);
+  color: #0b1528;
+}
+
+[data-theme="light"] .db-keepalive-stat-label,
+[data-theme="light"] .db-keepalive-stat-sub,
+[data-theme="light"] .dash-metric-label,
+[data-theme="light"] .dash-metric-sub {
+  color: #64748b;
+}
+
+[data-theme="light"] .db-keepalive-stat-val,
+[data-theme="light"] .dash-metric-val {
+  color: #0b1528;
+}
+
+[data-theme="light"] .db-keepalive-stat-val.text-cyan,
+[data-theme="light"] .dash-metric-val.text-cyan {
+  color: #0066ff;
+}
+
+[data-theme="light"] .db-keepalive-stat-val.text-green,
+[data-theme="light"] .dash-metric-val.text-green {
+  color: #15803d;
+}
+
+[data-theme="light"] .admin-tabs-bar,
+[data-theme="light"] .dashboard-tabs-row,
+[data-theme="light"] .inventory-subtypes-bar {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .admin-tab-btn,
+[data-theme="light"] .dashboard-tab-btn,
+[data-theme="light"] .subtype-pill,
+[data-theme="light"] .margin-chip-btn {
+  background: #f4f8ff;
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #475569;
+}
+
+[data-theme="light"] .admin-tab-btn.active,
+[data-theme="light"] .dashboard-tab-btn.active,
+[data-theme="light"] .subtype-pill.active {
+  background: var(--cta-gradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+[data-theme="light"] .admin-table thead th,
+[data-theme="light"] .dash-data-table thead th,
+[data-theme="light"] .pricing-table thead th {
+  background: #f1f6fe;
+  color: #475569;
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .admin-table tbody td,
+[data-theme="light"] .dash-data-table tbody td,
+[data-theme="light"] .pricing-table tbody td {
+  color: #0b1528;
+  border-bottom-color: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .admin-table tbody tr:hover,
+[data-theme="light"] .dash-data-table tbody tr:hover {
+  background: rgba(0, 102, 255, 0.03);
+}
+
+[data-theme="light"] .dashboard-page-wrapper input,
+[data-theme="light"] .dashboard-page-wrapper select,
+[data-theme="light"] .dashboard-page-wrapper textarea {
+  background: #f1f6fe;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0b1528;
+}
+
+[data-theme="light"] .dashboard-page-wrapper input:focus,
+[data-theme="light"] .dashboard-page-wrapper select:focus,
+[data-theme="light"] .dashboard-page-wrapper textarea:focus {
+  background: #ffffff;
+  border-color: #0066ff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
+}
+
+[data-theme="light"] .inv-modal-content,
+[data-theme="light"] .admin-modal-card,
+[data-theme="light"] .inv-delete-dialog {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.16);
+  color: #0b1528;
+  box-shadow: var(--shadow-modal);
+}
+
+[data-theme="light"] .btn-keepalive-ping,
+[data-theme="light"] .btn-refresh-tiger {
+  background: #e6f1ff;
+  border-color: rgba(0, 102, 255, 0.3);
+  color: #0066ff;
+}
+
+[data-theme="light"] .btn-keepalive-ping:hover,
+[data-theme="light"] .btn-refresh-tiger:hover {
+  background: var(--cta-gradient);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Light Mode — Admin Dashboard Brand Badge Contrast */
+[data-theme="light"] .admin-badge-pill {
+  color: #92400e !important;
+  background: #fef3c7 !important;
+  border-color: rgba(217, 119, 6, 0.35) !important;
+}
+
+[data-theme="light"] .db-keepalive-pulse {
+  color: #15803d !important;
+  background: #e6f9ed !important;
+  border-color: rgba(22, 163, 74, 0.35) !important;
+}
+
+/* Light Mode — Actual Admin Nav Tabs (.dashboard-nav-tabs & .dash-tab-btn) */
+[data-theme="light"] .dashboard-nav-tabs {
+  background: #e8f1ff !important;
+  border: 1px solid rgba(37, 99, 235, 0.14) !important;
+}
+
+[data-theme="light"] .dash-tab-btn {
+  background: transparent;
+  color: #334155 !important;
+  border: 1px solid transparent;
+}
+
+[data-theme="light"] .dash-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .dash-tab-btn.active {
+  background: #ffffff !important;
+  color: #0066ff !important;
+  border: 1px solid rgba(0, 102, 255, 0.28) !important;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.12) !important;
+}
+
+[data-theme="light"] .inv-status-tab-btn {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .inv-status-tab-btn:hover {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .inv-status-tab-btn.active {
+  background: var(--cta-gradient) !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .inv-status-tab-btn.active.sold-active {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .inv-status-tab-btn.active.all-active {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+}
+
+[data-theme="light"] .inventory-select-control {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0b1528 !important;
+}
+
+@media (max-width: 1023px) {
+  .dashboard-page-wrapper {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+}
+
 
 

@@ -439,17 +439,38 @@ export async function transferFunds({ senderId, recipientEmail, amount, currentB
   }
 }
 
+import { getCachedData, setCachedData, invalidateCache } from './dataCache';
+
+const USERS_CACHE_KEY = 'admin_users_list';
+const USERS_TTL_MS = 2 * 60 * 1000; // 2 minutes
+
 /**
- * ADMIN: Fetch all registered users from Firebase Firestore
+ * ADMIN: Fetch all registered users from Firebase Firestore (SWR cached)
  */
-export async function adminGetAllUsers() {
-  return await firebaseGetAllUsers();
+export async function adminGetAllUsers(forceRefresh = false) {
+  if (!forceRefresh) {
+    const cached = getCachedData(USERS_CACHE_KEY, USERS_TTL_MS);
+    if (cached && Array.isArray(cached.data)) {
+      if (!cached.isFresh) {
+        firebaseGetAllUsers()
+          .then((fresh) => {
+            if (Array.isArray(fresh)) setCachedData(USERS_CACHE_KEY, fresh);
+          })
+          .catch(() => {});
+      }
+      return cached.data;
+    }
+  }
+  const users = await firebaseGetAllUsers();
+  if (Array.isArray(users)) setCachedData(USERS_CACHE_KEY, users);
+  return users;
 }
 
 /**
  * ADMIN: Update a user's balance in Firebase Firestore
  */
 export async function adminUpdateUserBalance(userId, newBalance) {
+  invalidateCache(USERS_CACHE_KEY);
   return await firebaseUpdateUserBalance(userId, newBalance);
 }
 

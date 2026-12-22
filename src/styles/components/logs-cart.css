@@ -57,10 +57,10 @@
   margin-left: 2px;
 }
 
-/* Floating Cart Button (Fixed directly above the WhatsApp floating button) */
+/* Floating Cart Button (Below WhatsApp button on all viewports) */
 .logs-floating-cart-btn {
   position: fixed;
-  bottom: 92px; /* 24px bottom + 56px WhatsApp button + 12px gap = 92px */
+  bottom: 24px;
   right: 24px;
   height: 56px;
   min-width: 56px;
@@ -74,7 +74,7 @@
   justify-content: center;
   gap: 10px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.22);
-  z-index: 1000;
+  z-index: 1200;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
@@ -145,20 +145,43 @@
   letter-spacing: 0.02em;
 }
 
-@media (max-width: 768px) {
-  .mtel-floating-support-btn {
-    bottom: 18px !important;
-    right: 18px !important;
-    width: 50px !important;
-    height: 50px !important;
-  }
+@media (max-width: 1023px) {
   .logs-floating-cart-btn {
-    bottom: 80px !important;
-    right: 18px !important;
-    height: 50px !important;
-    min-width: 50px !important;
-    padding: 0 12px;
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 16px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    padding: 0 14px;
+    z-index: 1200 !important;
   }
+}
+
+/* Light Mode — Floating Cart Button */
+[data-theme="light"] .logs-floating-cart-btn {
+  background: linear-gradient(135deg, #ffffff 0%, #eef5ff 100%);
+  border: 1.5px solid rgba(0, 102, 255, 0.35);
+  color: #0066ff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(0, 102, 255, 0.14);
+}
+
+[data-theme="light"] .logs-floating-cart-btn:hover {
+  background: #ffffff;
+  border-color: #0066ff;
+  box-shadow: 0 12px 28px rgba(0, 102, 255, 0.22);
+}
+
+[data-theme="light"] .floating-cart-label {
+  color: #0b1528;
+}
+
+[data-theme="light"] .floating-cart-badge {
+  background: #0066ff;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+[data-theme="light"] .floating-cart-pill-price {
+  color: #15803d;
 }
 
 /* Cart Overlay & Drawer Box */
@@ -167,7 +190,7 @@
   inset: 0;
   background: rgba(3, 7, 18, 0.82);
   backdrop-filter: blur(8px);
-  z-index: 1000;
+  z-index: 1120;
   display: flex;
   justify-content: flex-end;
   animation: fadeIn 0.2s ease-out;
@@ -589,4 +612,52 @@
   align-items: center;
   gap: 8px;
   line-height: 1.35;
+}
+
+/* Light Mode — Logs Cart Drawer Overrides */
+[data-theme="light"] .logs-cart-drawer,
+[data-theme="light"] .cart-drawer-panel {
+  background: #ffffff;
+  border-left-color: rgba(15, 23, 42, 0.1);
+  color: #0b1528;
+  box-shadow: -12px 0 40px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .cart-drawer-header,
+[data-theme="light"] .cart-drawer-footer {
+  background: #f6faff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .cart-item-card {
+  background: #f4f8ff;
+  border-color: rgba(37, 99, 235, 0.12);
+  color: #0b1528;
+}
+
+[data-theme="light"] .cart-total-val {
+  color: #0066ff;
+}
+
+[data-theme="light"] .single-expiry-notice-bar {
+  background: #fef3c7;
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #92400e;
+}
+
+/* Light Mode — Airy Cart Overlay & Crisp 30-Day Retention Notice */
+[data-theme="light"] .logs-cart-overlay {
+  background: rgba(15, 23, 42, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .cart-retention-notice {
+  background: #eef6ff !important;
+  border-color: rgba(0, 102, 255, 0.22) !important;
+  color: #0f3d7a !important;
+}
+
+[data-theme="light"] .cart-retention-notice strong {
+  color: #0b1528 !important;
 }

@@ -20,6 +20,19 @@ import {
 } from './firebase';
 import { fetchDynamicPlatforms } from './platformsService';
 import { PLATFORM_CATEGORIES } from '../data/sampleLogsData';
+import { getCachedData, setCachedData, invalidateCache } from './dataCache';
+
+const INV_CACHE_PREFIX = 'inv_logs_';
+const INV_TTL_MS = 2 * 60 * 1000; // 2 minutes
+
+export function invalidateInventoryCache(platformId = '') {
+  if (platformId) {
+    invalidateCache(INV_CACHE_PREFIX + platformId);
+    invalidateCache(INV_CACHE_PREFIX + 'all');
+  } else {
+    invalidateCache(INV_CACHE_PREFIX);
+  }
+}
 
 /**
  * Helper to resolve collection name for a given platformId
@@ -50,16 +63,28 @@ export async function adminFetchPlatformLogs({
   subTypeId = '',
   searchQuery = '',
   limit = 200,
-  offset = 0
+  offset = 0,
+  forceRefresh = false
 } = {}) {
-  const allPlatforms = await getAllPlatformMeta();
+  const cacheKey = `${INV_CACHE_PREFIX}${platformId || 'all'}_${status || 'all'}_${subTypeId || ''}_${limit}`;
+  let aggregatedLogs = null;
 
-  // If "all" platforms selected, query across every known platform
-  const targets = (platformId && platformId !== 'all')
-    ? allPlatforms.filter(p => p.id === platformId)
-    : allPlatforms;
+  if (!forceRefresh) {
+    const cached = getCachedData(cacheKey, INV_TTL_MS);
+    if (cached && Array.isArray(cached.data)) {
+      aggregatedLogs = cached.data;
+    }
+  }
 
-  const aggregatedLogs = [];
+  if (!aggregatedLogs) {
+    const allPlatforms = await getAllPlatformMeta();
+
+    // If "all" platforms selected, query across every known platform
+    const targets = (platformId && platformId !== 'all')
+      ? allPlatforms.filter(p => p.id === platformId)
+      : allPlatforms;
+
+    aggregatedLogs = [];
 
   if (db) {
     for (const plat of targets) {
@@ -124,6 +149,8 @@ export async function adminFetchPlatformLogs({
         });
       });
     }
+    setCachedData(cacheKey, aggregatedLogs);
+  }
   }
 
   // Client-side search query filter (username, email, or purchaser email)
@@ -157,6 +184,7 @@ export async function adminDeleteLog({ platformId, collectionId, documentId }) {
   try {
     const docRef = doc(db, colId, documentId);
     await deleteDoc(docRef);
+    invalidateInventoryCache(platformId);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('inventory-updated', { detail: { platformId, documentId } }));
     }
@@ -201,6 +229,10 @@ export async function adminBulkDeleteLogs({ platformId, collectionId, documentId
       failedCount += chunk.length;
       errors.push({ batchIndex: i, error: batchErr.message });
     }
+  }
+
+  if (deletedCount > 0) {
+    invalidateInventoryCache(platformId);
   }
 
   if (typeof window !== 'undefined') {

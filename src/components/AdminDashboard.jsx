@@ -27,6 +27,8 @@ import { PLATFORM_CATEGORIES } from '../data/sampleLogsData';
 import { siteConfig } from '../data/siteConfig';
 import BrandIcon from './BrandIcon';
 import BrandIconPicker from './BrandIconPicker';
+import ThemeToggle from './ThemeToggle';
+import MobileBottomNav from './MobileBottomNav';
 import { 
   STANDARD_FIELDS, 
   SUGGESTED_CUSTOM_FIELDS,
@@ -66,6 +68,7 @@ const SAMPLE_LOG_LINE = '61590748374787 | dv4WaXTqmkR3 | OQVZ ZBN2 SEHY TINT SWP
 export default function AdminDashboard({ onShowToast }) {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('importer'); // 'importer' | 'database' | 'platforms' | 'delimiters' | 'pricing' | 'users' | 'orders'
+  const [adminSidebarOpen, setAdminSidebarOpen] = useState(false);
   
   // Inventory Database View State
   const [inventoryLogs, setInventoryLogs] = useState([]);
@@ -1297,6 +1300,7 @@ export default function AdminDashboard({ onShowToast }) {
         </div>
 
         <div className="dashboard-header-actions">
+          <ThemeToggle variant="icon" className="admin-theme-toggle" />
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => navigate('/dashboard')}>
             📱 User Dashboard View
           </button>
@@ -4220,6 +4224,81 @@ export default function AdminDashboard({ onShowToast }) {
           </div>
         </div>
       )}
+      {/* Admin Mobile & Tablet Slide-Out Sidebar Drawer (opened by Bottom Nav "More") */}
+      {adminSidebarOpen && (
+        <div
+          className="admin-drawer-backdrop"
+          onClick={() => setAdminSidebarOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <aside className={`admin-mobile-drawer ${adminSidebarOpen ? 'is-open' : ''}`} aria-label="Admin navigation menu">
+        <div className="admin-drawer-header">
+          <span className="admin-drawer-title">Admin Menu</span>
+          <button
+            type="button"
+            className="admin-drawer-close"
+            onClick={() => setAdminSidebarOpen(false)}
+            aria-label="Close admin menu"
+          >
+            ✕
+          </button>
+        </div>
+        <nav className="admin-drawer-nav">
+          {[
+            { id: 'importer', label: 'Batch Log Importer', icon: '📥' },
+            { id: 'database', label: 'Logs Database', icon: '🗄️' },
+            { id: 'platforms', label: 'Platforms & Packages', icon: '🧩' },
+            { id: 'delimiters', label: 'Delimiter Schemas', icon: '⚙️' },
+            { id: 'numbers', label: 'SMS Numbers & Rates', icon: '📱' },
+            { id: 'pricing', label: 'Store Pricing', icon: '💰' },
+            { id: 'users', label: 'Registered Users', icon: '👥' },
+            { id: 'orders', label: 'All Orders', icon: '📦' },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`admin-drawer-item ${activeTab === item.id ? 'is-active' : ''}`}
+              onClick={() => {
+                setActiveTab(item.id);
+                setAdminSidebarOpen(false);
+              }}
+            >
+              <span>{item.icon}</span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+          <div className="admin-drawer-divider" />
+          <button
+            type="button"
+            className="admin-drawer-item"
+            onClick={() => { setAdminSidebarOpen(false); navigate('/dashboard'); }}
+          >
+            <span>👤</span>
+            <span>User Dashboard</span>
+          </button>
+          <button
+            type="button"
+            className="admin-drawer-item"
+            onClick={() => { setAdminSidebarOpen(false); navigate('/'); }}
+          >
+            <span>🏠</span>
+            <span>Back to Marketplace</span>
+          </button>
+        </nav>
+      </aside>
+
+      {/* Fixed Mobile & Tablet Bottom Navigation Bar (< 1024px) */}
+      <MobileBottomNav
+        mode="admin"
+        activeKey={activeTab}
+        isMoreOpen={adminSidebarOpen}
+        onSelectTab={(tab) => {
+          setActiveTab(tab);
+          setAdminSidebarOpen(false);
+        }}
+        onOpenMore={() => setAdminSidebarOpen((prev) => !prev)}
+      />
     </div>
   );
 }

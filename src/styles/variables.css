@@ -1,14 +1,15 @@
 /* ==========================================================================
-   2B: VARIABLES
+   2B: VARIABLES — DUAL THEME DESIGN SYSTEM (DARK & LIGHT)
    ========================================================================== */
 
-:root {
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
   --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 2B.1 Colors & Elevated Surfaces */
+  /* 2B.1 Colors & Elevated Surfaces (Dark Mode — Preserved Deep Blue) */
   --bg-primary: #060b19;
   --bg-secondary: #090e1f;
   --bg-elevated: #0d152a;
@@ -16,14 +17,32 @@
   --bg-surface: #0a1128;
   --bg-surface-elevated: #0f1838;
   --bg-terminal: #070c1e;
-  
+
+  --bg-header: rgba(4, 8, 20, 0.94);
+  --bg-sidebar: #090f22;
+  --bg-bottom-nav: rgba(6, 11, 25, 0.92);
+  --bg-card: rgba(13, 22, 44, 0.78);
+  --bg-card-hover: rgba(17, 29, 56, 0.9);
+  --bg-input: rgba(15, 23, 42, 0.78);
+  --bg-input-focus: rgba(15, 23, 42, 0.96);
+  --bg-pill: rgba(255, 255, 255, 0.05);
+  --bg-pill-hover: rgba(255, 255, 255, 0.1);
+  --bg-modal: #0c1428;
+  --bg-modal-backdrop: rgba(4, 7, 18, 0.78);
+  --bg-table-header: rgba(15, 23, 42, 0.7);
+  --bg-table-row-hover: rgba(56, 189, 248, 0.05);
+
   --glass-bg: rgba(13, 22, 44, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);
   --glass-border-hover: rgba(255, 255, 255, 0.16);
   --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(148, 163, 184, 0.16);
+  --border-input: rgba(148, 163, 184, 0.2);
   --border-active: rgba(56, 189, 248, 0.35);
   --border-focus: #38bdf8;
 
+  --accent-primary: #38bdf8;
+  --accent-primary-hover: #7dd3fc;
   --accent-cyan: #38bdf8;
   --accent-magenta: #d946ef;
   --accent-green: #4ade80;
@@ -33,10 +52,32 @@
   --accent-orange: #f97316;
   --accent-red: #f87171;
 
+  --cta-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
+  --cta-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+  --cta-shadow-hover: 0 12px 30px rgba(37, 99, 235, 0.5), 0 0 20px rgba(56, 189, 248, 0.35);
+
+  --badge-success-bg: rgba(16, 185, 129, 0.15);
+  --badge-success-text: #4ade80;
+  --badge-success-border: rgba(16, 185, 129, 0.3);
+  --badge-danger-bg: rgba(239, 68, 68, 0.15);
+  --badge-danger-text: #f87171;
+  --badge-danger-border: rgba(239, 68, 68, 0.3);
+  --badge-warning-bg: rgba(245, 158, 11, 0.16);
+  --badge-warning-text: #fbbf24;
+  --badge-warning-border: rgba(245, 158, 11, 0.35);
+  --badge-info-bg: rgba(56, 189, 248, 0.12);
+  --badge-info-text: #38bdf8;
+  --badge-info-border: rgba(56, 189, 248, 0.28);
+
   --text-primary: #f8fafc;
-  --text-muted: rgba(148, 163, 184, 0.7);
+  --text-heading: #ffffff;
+  --text-muted: rgba(148, 163, 184, 0.78);
   --text-inverse: #030712;
   --text-secondary: rgba(226, 232, 240, 0.85);
+
+  --icon-ui-default: #cbd5e1;
+  --icon-ui-muted: #94a3b8;
+  --icon-ui-active: #38bdf8;
 
   /* 2B.2 Spacing scale (4px base) */
   --space-xs: 4px;
@@ -68,13 +109,17 @@
   /* 2B.5 z-index scale */
   --z-dropdown: 100;
   --z-sticky: 200;
+  --z-bottom-nav: 900;
   --z-modal: 1000;
   --z-toast: 9999;
 
-  /* 2B.6 Motion & Transitions */
+  /* 2B.6 Motion & Spring Physics Transitions */
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-bounce: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-bouncy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --spring-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* 2B.7 Shadow & glow */
   --glow-primary: 0 0 30px rgba(56, 189, 248, 0.25);
@@ -88,9 +133,96 @@
   --shadow-modal: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(255, 255, 255, 0.1);
 }
 
+/* ==========================================================================
+   LIGHT MODE — Luminous Sky Blue & Frosted White Design System
+   Adapted from the Chris Shopper Light Mode reference template
+   ========================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #f3f8ff;
+  --bg-secondary: #e8f1ff;
+  --bg-elevated: #ffffff;
+  --bg-main: #f3f8ff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  --bg-terminal: #0f172a; /* Keep terminal readout dark & crisp for OTP contrast */
+
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-sidebar: #ffffff;
+  --bg-bottom-nav: rgba(255, 255, 255, 0.94);
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-hover: #ffffff;
+  --bg-input: #f1f6fe;
+  --bg-input-focus: #ffffff;
+  --bg-pill: #eef4ff;
+  --bg-pill-hover: #dfecff;
+  --bg-modal: #ffffff;
+  --bg-modal-backdrop: rgba(15, 23, 42, 0.42);
+  --bg-table-header: #f1f6fe;
+  --bg-table-row-hover: rgba(0, 102, 255, 0.04);
+
+  --glass-bg: rgba(255, 255, 255, 0.86);
+  --glass-border: rgba(37, 99, 235, 0.13);
+  --glass-border-hover: rgba(0, 102, 255, 0.28);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-card: rgba(37, 99, 235, 0.12);
+  --border-input: rgba(15, 23, 42, 0.12);
+  --border-active: rgba(0, 102, 255, 0.42);
+  --border-focus: #0066ff;
+
+  --accent-primary: #0066ff;
+  --accent-primary-hover: #0052cc;
+  --accent-cyan: #0066ff;
+  --accent-magenta: #c026d3;
+  --accent-green: #15803d;
+  --accent-blue: #1a8cff;
+  --accent-indigo: #2563eb;
+  --accent-yellow: #d97706;
+  --accent-orange: #ea580c;
+  --accent-red: #dc2626;
+
+  --cta-gradient: linear-gradient(135deg, #1a8cff 0%, #0066ff 55%, #0052cc 100%);
+  --cta-shadow: 0 8px 22px rgba(0, 102, 255, 0.28);
+  --cta-shadow-hover: 0 12px 28px rgba(0, 102, 255, 0.38);
+
+  --badge-success-bg: #e6f9ed;
+  --badge-success-text: #15803d;
+  --badge-success-border: rgba(22, 163, 74, 0.26);
+  --badge-danger-bg: #fee2e2;
+  --badge-danger-text: #dc2626;
+  --badge-danger-border: rgba(220, 38, 38, 0.22);
+  --badge-warning-bg: #fef3c7;
+  --badge-warning-text: #b45309;
+  --badge-warning-border: rgba(217, 119, 6, 0.28);
+  --badge-info-bg: #e6f1ff;
+  --badge-info-text: #0066ff;
+  --badge-info-border: rgba(0, 102, 255, 0.22);
+
+  --text-primary: #0b1528;
+  --text-heading: #0b1528;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  --text-secondary: #475569;
+
+  --icon-ui-default: #1e293b;
+  --icon-ui-muted: #64748b;
+  --icon-ui-active: #0066ff;
+
+  --glow-primary: 0 10px 30px rgba(0, 102, 255, 0.14);
+  --glow-cyan: 0 8px 24px rgba(0, 102, 255, 0.18);
+  --glow-green: 0 6px 18px rgba(22, 163, 74, 0.18);
+  --glow-btn: 0 8px 22px rgba(0, 102, 255, 0.28);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 18px -4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 14px 32px -6px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 10px 30px -6px rgba(15, 23, 42, 0.07), 0 4px 14px -2px rgba(0, 102, 255, 0.06);
+  --shadow-modal: 0 24px 60px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
 /* 2B.8 Breakpoints
    Mobile: 320-639px (default, touch-first)
-   Tablet: 640px+ (@media (min-width: 640px))
+   Tablet: 640px-1023px (uses bottom nav + More sidebar drawer)
    Desktop: 1024px+ (@media (min-width: 1024px))
    Wide: 1440px+ (@media (min-width: 1440px))
 */

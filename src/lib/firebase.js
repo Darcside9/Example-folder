@@ -15,6 +15,9 @@ import {
 } from 'firebase/auth';
 import { 
   getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
   collection, 
   doc, 
   getDoc, 
@@ -65,7 +68,22 @@ export const firebaseApp = getApps().length === 0 && isFirebaseConfigured
   : (getApps().length > 0 ? getApp() : null);
 
 export const auth = firebaseApp ? getAuth(firebaseApp) : null;
-export const db = firebaseApp ? getFirestore(firebaseApp) : null;
+
+// Enable Firestore persistent IndexedDB cache for instant loads & fewer reads
+let firestoreInstance = null;
+if (firebaseApp) {
+  try {
+    firestoreInstance = initializeFirestore(firebaseApp, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager()
+      })
+    });
+  } catch {
+    // Fallback if already initialized (e.g. during Vite HMR)
+    firestoreInstance = getFirestore(firebaseApp);
+  }
+}
+export const db = firestoreInstance;
 
 // Re-export core Firestore APIs for seamless usage
 export {

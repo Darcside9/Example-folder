@@ -1320,40 +1320,44 @@ export default function LogsMarketplace({
       )}
 
       {/* =========================================================================
-          SHOPPING CART DRAWER
+          SHOPPING CART DRAWER (Portaled to document.body so it stacks above page)
           ========================================================================= */}
-      <LogsCartDrawer
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cart={cart}
-        onRemoveItem={handleRemoveFromCart}
-        onClearCart={handleClearCart}
-        currentUser={currentUser}
-        onRequireAuth={onRequireAuth}
-        onShowToast={toast}
-        onBulkPurchaseSuccess={(result) => {
-          setBulkDirectiveModal({
-            isOpen: true,
-            credentials: result.credentials,
-            totalCost: result.totalCost
-          });
-          loadInventory();
-          if (refreshUser) refreshUser();
-          if (onPurchaseComplete) onPurchaseComplete(result.credentials);
-        }}
-      />
+      {typeof document !== 'undefined' && createPortal(
+        <LogsCartDrawer
+          isOpen={isCartOpen}
+          onClose={() => setIsCartOpen(false)}
+          cart={cart}
+          onRemoveItem={handleRemoveFromCart}
+          onClearCart={handleClearCart}
+          currentUser={currentUser}
+          onRequireAuth={onRequireAuth}
+          onShowToast={toast}
+          onBulkPurchaseSuccess={(result) => {
+            setBulkDirectiveModal({
+              isOpen: true,
+              credentials: result.credentials,
+              totalCost: result.totalCost
+            });
+            loadInventory();
+            if (refreshUser) refreshUser();
+            if (onPurchaseComplete) onPurchaseComplete(result.credentials);
+          }}
+        />,
+        document.body
+      )}
 
       {/* =========================================================================
-          PERSISTENT FLOATING CART BUTTON (Directly above floating WhatsApp button)
+          PERSISTENT FLOATING CART BUTTON (Toggles open/close)
           Rendered via Portal to document.body to prevent containing-block trap
           ========================================================================= */}
       {typeof document !== 'undefined' && createPortal(
         <button
           type="button"
-          className={`logs-floating-cart-btn ${cart.length > 0 ? 'has-items' : ''}`}
-          onClick={() => setIsCartOpen(true)}
-          title={cart.length > 0 ? `View Cart (${cart.length} item${cart.length === 1 ? '' : 's'})` : 'View Shopping Cart'}
-          aria-label="View Shopping Cart"
+          className={`logs-floating-cart-btn ${cart.length > 0 ? 'has-items' : ''} ${isCartOpen ? 'is-open' : ''}`}
+          onClick={() => setIsCartOpen((prev) => !prev)}
+          aria-expanded={isCartOpen}
+          title={isCartOpen ? 'Close Cart' : (cart.length > 0 ? `View Cart (${cart.length} item${cart.length === 1 ? '' : 's'})` : 'View Shopping Cart')}
+          aria-label={isCartOpen ? 'Close Shopping Cart' : 'View Shopping Cart'}
         >
           <div className="floating-cart-icon-wrap">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

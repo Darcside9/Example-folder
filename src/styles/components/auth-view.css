@@ -16,7 +16,7 @@
   align-items: center;
   padding: 16px;
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(13, 17, 23, 0.8);
+  background: var(--bg-header);
   backdrop-filter: blur(10px);
 }
 
@@ -34,7 +34,7 @@
 }
 
 .auth-back-btn:hover {
-  color: #fff;
+  color: var(--text-heading);
 }
 
 .auth-brand {
@@ -80,7 +80,7 @@
   font-size: 2rem;
   line-height: 1.2;
   margin: 0;
-  color: #fff;
+  color: var(--text-heading);
 }
 
 .auth-lead-text {
@@ -106,8 +106,8 @@
 .auth-feat-icon {
   width: 32px;
   height: 32px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
+  background: var(--badge-info-bg);
+  border: 1px solid var(--badge-info-border);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -118,7 +118,7 @@
 .auth-feature-item strong {
   display: block;
   font-size: 0.9rem;
-  color: #fff;
+  color: var(--text-heading);
   margin-bottom: 4px;
 }
 
@@ -135,10 +135,11 @@
   gap: 8px;
   font-size: 0.85rem;
   color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-card);
   padding: 10px 16px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
   width: fit-content;
 }
 
@@ -153,16 +154,17 @@
 }
 
 .auth-card {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-active);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-xl);
   padding: 24px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
 }
 
 .auth-tabs {
   display: flex;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--bg-input);
   border-radius: var(--radius-md);
   padding: 4px;
   margin-bottom: 24px;
@@ -184,9 +186,9 @@
 
 .auth-tab.active {
   background: var(--bg-surface);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-heading);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-card);
 }
 
 .auth-error-banner {
@@ -217,7 +219,7 @@
 .auth-input-group label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #c9d1d9;
+  color: var(--text-primary);
 }
 
 .auth-input-inner {
@@ -234,23 +236,24 @@
 
 .auth-input-inner input {
   width: 100%;
-  background: rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
   border-radius: var(--radius-md);
   padding: 12px 12px 12px 38px;
-  color: #fff;
+  color: var(--text-primary);
   font-size: 1rem;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
 }
 
 .auth-input-inner input:focus {
   outline: none;
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+  background: var(--bg-input-focus);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--badge-info-bg);
 }
 
 .auth-input-inner input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: var(--text-muted);
 }
 
 .password-toggle-btn {
@@ -267,7 +270,7 @@
 }
 
 .password-toggle-btn:hover {
-  color: #fff;
+  color: var(--text-heading);
 }
 
 .input-hint {
@@ -320,7 +323,7 @@
 .auth-footer-prompt button {
   background: transparent;
   border: none;
-  color: #fff;
+  color: var(--accent-primary);
   font-weight: 600;
   cursor: pointer;
   padding: 0;
@@ -359,11 +362,11 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
+  background: var(--bg-pill);
+  border: 1px solid var(--border-input);
   border-radius: var(--radius-md);
   padding: 10px;
-  color: #fff;
+  color: var(--text-primary);
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -371,7 +374,7 @@
 }
 
 .social-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--bg-pill-hover);
 }
 
 .auth-success-step {
@@ -382,7 +385,7 @@
 .auth-success-icon {
   width: 64px;
   height: 64px;
-  background: rgba(74, 222, 128, 0.1);
+  background: var(--badge-success-bg);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -392,7 +395,7 @@
 
 .auth-success-step h3 {
   font-size: 1.5rem;
-  color: #fff;
+  color: var(--text-heading);
   margin: 0 0 12px 0;
 }
 

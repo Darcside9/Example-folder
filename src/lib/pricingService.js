@@ -6,6 +6,10 @@
 
 import { db, collection, doc, setDoc, onSnapshot } from './firebase';
 import { firebaseFetchPricing, firebaseUpdatePricing } from './firebaseDb';
+import { getCachedData, setCachedData, invalidateCache } from './dataCache';
+
+const PRICING_CACHE_KEY = 'pricing_live';
+const PRICING_TTL_MS = 5 * 60 * 1000; // 5 minutes
 
 export const DEFAULT_PRODUCT_PRICING = [
   // Carrier SMS Services (Prices in NGN)
@@ -28,10 +32,26 @@ export const DEFAULT_PRODUCT_PRICING = [
 /**
  * Fetch live pricing catalog from Google Firebase Firestore
  */
-export async function fetchLivePricing() {
+export async function fetchLivePricing(forceRefresh = false) {
+  if (!forceRefresh) {
+    const cached = getCachedData(PRICING_CACHE_KEY, PRICING_TTL_MS);
+    if (cached && Array.isArray(cached.data) && cached.data.length > 0) {
+      if (!cached.isFresh) {
+        // Stale-while-revalidate: refresh in background without blocking render
+        firebaseFetchPricing()
+          .then((docs) => {
+            if (Array.isArray(docs) && docs.length > 0) setCachedData(PRICING_CACHE_KEY, docs);
+          })
+          .catch(() => {});
+      }
+      return cached.data;
+    }
+  }
+
   try {
     const docs = await firebaseFetchPricing();
     if (Array.isArray(docs) && docs.length > 0) {
+      setCachedData(PRICING_CACHE_KEY, docs);
       return docs;
     }
     return DEFAULT_PRODUCT_PRICING;
@@ -62,6 +82,8 @@ export async function adminUpdateProductPrice(docIdOrProductId, updates) {
         updated_at: new Date().toISOString()
       }, { merge: true });
     }
+
+    invalidateCache(PRICING_CACHE_KEY);
 
     return { 
       success: true, 
@@ -101,6 +123,7 @@ export function subscribeToPricingUpdates(callback) {
           }));
 
         if (callback && Array.isArray(fresh)) {
+          if (fresh.length > 0) setCachedData(PRICING_CACHE_KEY, fresh);
           callback(fresh);
         }
       } catch (err) {

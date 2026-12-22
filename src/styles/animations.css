@@ -1,17 +1,50 @@
 /* ==========================================================================
-   GLOBAL ANIMATIONS (GPU Optimized)
+   GLOBAL ANIMATIONS & SPRING PHYSICS (GPU Composited — transform + opacity only)
    ========================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
   @keyframes slideInUp {
     from {
-      transform: translate3d(0, 20px, 0);
+      transform: translate3d(0, 18px, 0);
       opacity: 0;
     }
     to {
       transform: translate3d(0, 0, 0);
       opacity: 1;
     }
+  }
+
+  @keyframes springPopIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0) scale3d(0.92, 0.92, 1);
+    }
+    70% {
+      opacity: 1;
+      transform: translate3d(0, -2px, 0) scale3d(1.015, 1.015, 1);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes springTabIn {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0) scale3d(0.99, 0.99, 1);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes iconBounce {
+    0% { transform: scale3d(1, 1, 1); }
+    40% { transform: translate3d(0, -3px, 0) scale3d(1.18, 1.18, 1); }
+    72% { transform: translate3d(0, 1px, 0) scale3d(0.96, 0.96, 1); }
+    100% { transform: translate3d(0, -1px, 0) scale3d(1.04, 1.04, 1); }
   }
 
   @keyframes pulseGlow {
@@ -31,101 +64,128 @@
   }
 
   @keyframes spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
 
   @keyframes fadeIn {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
+
   @keyframes subtleFloat {
-    0%, 100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-6px);
-    }
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -6px, 0); }
   }
 
   @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-    100% {
-      background-position: 200% 0;
-    }
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
 
   @keyframes hintPulse {
-    0%, 100% {
-      opacity: 0.85;
-      transform: translateX(0);
-    }
-    50% {
-      opacity: 1;
-      transform: translateX(4px);
-    }
+    0%, 100% { opacity: 0.85; transform: translate3d(0, 0, 0); }
+    50% { opacity: 1; transform: translate3d(4px, 0, 0); }
   }
 }
 
 /* ==========================================================================
-   SCROLL REVEAL & STAGGER SYSTEM
+   SCROLL REVEAL & STAGGER SYSTEM (Fluid GPU-composited settle)
    ========================================================================== */
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transform: translate3d(0, 18px, 0) scale3d(0.985, 0.985, 1);
+  transition: opacity 0.55s var(--spring-fluid, cubic-bezier(0.22, 1, 0.36, 1)),
+              transform 0.55s var(--spring-fluid, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .reveal-on-scroll.is-revealed {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
 }
 
-.stagger-1 { transition-delay: 80ms; }
-.stagger-2 { transition-delay: 160ms; }
-.stagger-3 { transition-delay: 240ms; }
-.stagger-4 { transition-delay: 320ms; }
-.stagger-5 { transition-delay: 400ms; }
+.stagger-1 { transition-delay: 60ms; }
+.stagger-2 { transition-delay: 120ms; }
+.stagger-3 { transition-delay: 180ms; }
+.stagger-4 { transition-delay: 240ms; }
+.stagger-5 { transition-delay: 300ms; }
 
 /* ==========================================================================
-   TACTILE MICRO-INTERACTIONS (/design-spells)
+   SYSTEM-WIDE BOUNCY & FLUID INTERACTIVE MICRO-INTERACTIONS
    ========================================================================== */
 
-button:active,
-.btn:active,
+/* Tactile elastic press on buttons, pills, tabs, and nav triggers */
+button,
+.btn,
+.dash-tab-btn,
+.logs-platform-pill,
+.sms-category-chip,
+.topup-amt-pill,
+.bottom-nav-item,
+.theme-toggle-btn {
+  transition: transform 0.32s var(--spring-bouncy, cubic-bezier(0.34, 1.56, 0.64, 1)),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              color 0.2s ease,
+              box-shadow 0.24s ease;
+}
+
+button:active:not(:disabled),
+.btn:active:not(:disabled),
 .pill-btn:active,
-.nav-action:active {
-  transform: scale(0.97) translateY(1px);
-  transition: transform 0.08s ease !important;
+.nav-action:active,
+.dash-tab-btn:active,
+.logs-platform-pill:active,
+.sms-category-chip:active,
+.topup-amt-pill:active,
+.bottom-nav-item:active {
+  transform: scale3d(0.95, 0.95, 1) translate3d(0, 1px, 0) !important;
+  transition: transform 0.09s ease !important;
 }
 
-/* Smooth Interactive Card Hover with Ambient Glow */
-.card-interactive {
-  transition: transform var(--transition-normal),
-              border-color var(--transition-normal),
-              box-shadow var(--transition-normal);
-  will-change: transform, box-shadow;
-}
-
+/* Smooth spring lift on hover (pointer devices only — zero sticky hover on touch) */
 @media (hover: hover) and (pointer: fine) {
-  .card-interactive:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-active);
-    box-shadow: 0 16px 36px -10px rgba(0, 240, 255, 0.16);
+  .btn:hover:not(:disabled),
+  .theme-toggle-btn:hover,
+  .logs-platform-pill:hover,
+  .sms-category-chip:hover,
+  .topup-amt-pill:hover {
+    transform: translate3d(0, -2px, 0) scale3d(1.015, 1.015, 1);
   }
+
+  .step-card:hover,
+  .service-card:hover,
+  .pricing-card:hover,
+  .sms-platform-3d-tile:hover,
+  .accszone-category-header:hover,
+  .dash-metric-card:hover,
+  .support-card-elevated:hover,
+  .card-interactive:hover {
+    transform: translate3d(0, -4px, 0) scale3d(1.008, 1.008, 1);
+    border-color: var(--border-active);
+  }
+}
+
+/* Elastic modal & popover entrances */
+.modal-container,
+.account-select-modal,
+.delivery-modal-card,
+.inv-modal-content,
+.inv-delete-dialog {
+  animation: springPopIn 0.34s var(--spring-bouncy, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
+}
+
+/* Smooth tab panel switch entrance in User & Admin Dashboards */
+.dashboard-tab-content > *,
+.dash-sub-view,
+.dashboard-two-col-grid {
+  animation: springTabIn 0.3s var(--spring-fluid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* Bouncy active icon pop in Bottom Nav */
+.bottom-nav-item.is-active .bottom-nav-icon {
+  animation: iconBounce 0.42s var(--spring-bouncy, cubic-bezier(0.34, 1.56, 0.64, 1)) both;
 }
 
 /* Reduced motion fallbacks */
@@ -144,4 +204,3 @@ button:active,
     transform: none !important;
   }
 }
-
