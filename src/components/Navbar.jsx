@@ -53,18 +53,28 @@ export default function Navbar({ onOpenOrderModal }) {
           )}
         </>
       )}
+      <Link
+        to="/marketplace?tab=logs"
+        onClick={closeMenu}
+        className={(location.pathname === '/marketplace' && !location.search.includes('tab=sms')) || location.pathname === '/categories' ? 'active-link' : ''}
+      >
+        Account Logs
+      </Link>
+      <Link
+        to="/marketplace?tab=sms"
+        onClick={closeMenu}
+        className={(location.pathname === '/marketplace' && location.search.includes('tab=sms')) || location.pathname === '/sms-numbers' ? 'active-link' : ''}
+      >
+        SMS Numbers
+      </Link>
       {location.pathname === '/' ? (
         <>
-          <a href="#logs-marketplace" onClick={closeMenu}>Account Logs</a>
           <a href="#services" onClick={closeMenu}>Services</a>
-          <a href="#pricing" onClick={closeMenu}>Pricing</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
         </>
       ) : (
         <>
-          <Link to="/#logs-marketplace" onClick={closeMenu}>Account Logs</Link>
           <Link to="/#services" onClick={closeMenu}>Services</Link>
-          <Link to="/#pricing" onClick={closeMenu}>Pricing</Link>
           <Link to="/#faq" onClick={closeMenu}>FAQ</Link>
         </>
       )}

@@ -4,8 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import HowItWorks from './components/HowItWorks';
 import ServicesSection from './components/ServicesSection';
-import LogsMarketplace from './components/LogsMarketplace';
-import PricingCatalog from './components/PricingCatalog';
+import MobileCategoriesShowcase from './components/MobileCategoriesShowcase';
 import TrustMetrics from './components/TrustMetrics';
 import FaqSection from './components/FaqSection';
 import SupportSection from './components/SupportSection';
@@ -22,6 +21,7 @@ const QuickOrderModal = lazy(() => import('./components/QuickOrderModal'));
 const AuthView = lazy(() => import('./components/AuthView'));
 const UserDashboard = lazy(() => import('./components/UserDashboard'));
 const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
+const MarketplacePage = lazy(() => import('./components/MarketplacePage'));
 
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -88,22 +88,58 @@ export default function App() {
                   <TrustMetrics />
                   <HowItWorks />
                   <ServicesSection onSelectService={() => handleOpenOrderModal()} />
-                  <LogsMarketplace 
-                    onRequireAuth={() => {
-                      navigate('/auth?mode=signup');
-                      showToast('Please sign up or log in to buy account logs.');
-                    }}
-                    onShowToast={showToast}
-                  />
-                  <PricingCatalog 
-                    onSelectPlan={(plan) => handleOpenOrderModal(plan)}
-                    onNotifySoon={(serviceName) => showToast(`You'll be notified when ${serviceName} numbers go live!`)}
-                  />
+                  {/* Clean, uncluttered product showcase for BOTH Account Logs & SMS Numbers */}
+                  <MobileCategoriesShowcase onSelectPlan={(plan) => handleOpenOrderModal(plan)} />
                   <FaqSection />
                   <SupportSection />
                 </main>
                 <Footer />
               </div>
+            } 
+          />
+          <Route 
+            path="/marketplace" 
+            element={
+              <MarketplacePage
+                defaultTab="logs"
+                onRequireAuth={() => {
+                  navigate('/auth?mode=signup');
+                  showToast('Please sign up or log in to buy account logs.');
+                }}
+                onShowToast={showToast}
+                onSelectPlan={(plan) => handleOpenOrderModal(plan)}
+                onNotifySoon={(serviceName) => showToast(`You'll be notified when ${serviceName} numbers go live!`)}
+              />
+            } 
+          />
+          <Route 
+            path="/categories" 
+            element={
+              <MarketplacePage
+                defaultTab="logs"
+                onRequireAuth={() => {
+                  navigate('/auth?mode=signup');
+                  showToast('Please sign up or log in to buy account logs.');
+                }}
+                onShowToast={showToast}
+                onSelectPlan={(plan) => handleOpenOrderModal(plan)}
+                onNotifySoon={(serviceName) => showToast(`You'll be notified when ${serviceName} numbers go live!`)}
+              />
+            } 
+          />
+          <Route 
+            path="/sms-numbers" 
+            element={
+              <MarketplacePage
+                defaultTab="sms"
+                onRequireAuth={() => {
+                  navigate('/auth?mode=signup');
+                  showToast('Please sign up or log in to buy account logs.');
+                }}
+                onShowToast={showToast}
+                onSelectPlan={(plan) => handleOpenOrderModal(plan)}
+                onNotifySoon={(serviceName) => showToast(`You'll be notified when ${serviceName} numbers go live!`)}
+              />
             } 
           />
           <Route 

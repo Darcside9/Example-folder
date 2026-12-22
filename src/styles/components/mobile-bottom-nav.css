@@ -18,7 +18,8 @@
   max-width: 640px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   align-items: center;
   background: var(--bg-bottom-nav);
   backdrop-filter: blur(22px);

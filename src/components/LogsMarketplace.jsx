@@ -30,6 +30,7 @@ export default function LogsMarketplace({
   onRequireAuth, 
   onShowToast, 
   isDashboard = false,
+  initialPlatform = 'all',
   onPurchaseComplete,
   onNavigateTab
 }) {
@@ -38,11 +39,23 @@ export default function LogsMarketplace({
   
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selectedPlatform, setSelectedPlatform] = useState('all');
+  const [selectedPlatform, setSelectedPlatform] = useState(initialPlatform || 'all');
   const [searchQuery, setSearchQuery] = useState('');
   
-  // Accordion state: collapsed by default
-  const [expandedCategories, setExpandedCategories] = useState({});
+  // Accordion state: collapsed by default (or expanded if deep-linked via initialPlatform)
+  const [expandedCategories, setExpandedCategories] = useState(() =>
+    initialPlatform && initialPlatform !== 'all' ? { [initialPlatform]: true } : {}
+  );
+
+  // Sync deep-linked platform filter when navigating from Our Categories / Featured Products
+  useEffect(() => {
+    if (initialPlatform && initialPlatform !== 'all') {
+      setSelectedPlatform(initialPlatform);
+      setExpandedCategories({ [initialPlatform]: true });
+    } else {
+      setSelectedPlatform('all');
+    }
+  }, [initialPlatform]);
 
   // Shopping Cart State (persisted in localStorage)
   const [cart, setCart] = useState(() => {

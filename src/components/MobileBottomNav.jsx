@@ -180,28 +180,20 @@ export default function MobileBottomNav({
         ),
       },
       {
-        key: 'categories',
-        label: 'Categories',
-        isActive: false,
-        onClick: () => goToSection('#logs-marketplace'),
+        key: 'marketplace',
+        label: 'Marketplace',
+        isActive:
+          (location.pathname === '/marketplace' ||
+            location.pathname === '/categories' ||
+            location.pathname === '/sms-numbers') &&
+          !isMoreOpen,
+        onClick: () => navigate('/marketplace'),
         icon: (
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1.5" />
             <rect x="14" y="3" width="7" height="7" rx="1.5" />
             <rect x="3" y="14" width="7" height="7" rx="1.5" />
             <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-        ),
-      },
-      {
-        key: 'sms',
-        label: 'Best Sellers',
-        isActive: false,
-        onClick: () => (isAuthenticated ? navigate('/dashboard') : goToSection('#pricing')),
-        icon: (
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
-            <line x1="7" y1="7" x2="7.01" y2="7" />
           </svg>
         ),
       },
