@@ -42,16 +42,16 @@ export default function LogsMarketplace({
   const [selectedPlatform, setSelectedPlatform] = useState(initialPlatform || 'all');
   const [searchQuery, setSearchQuery] = useState('');
   
-  // Accordion state: collapsed by default (or expanded if deep-linked via initialPlatform)
-  const [expandedCategories, setExpandedCategories] = useState(() =>
-    initialPlatform && initialPlatform !== 'all' ? { [initialPlatform]: true } : {}
+  // Category Log Types Modal state (replaces old inline dropdown accordions)
+  const [activeCategoryId, setActiveCategoryId] = useState(
+    initialPlatform && initialPlatform !== 'all' ? initialPlatform : null
   );
 
   // Sync deep-linked platform filter when navigating from Our Categories / Featured Products
   useEffect(() => {
     if (initialPlatform && initialPlatform !== 'all') {
       setSelectedPlatform(initialPlatform);
-      setExpandedCategories({ [initialPlatform]: true });
+      setActiveCategoryId(initialPlatform);
     } else {
       setSelectedPlatform('all');
     }
@@ -78,6 +78,18 @@ export default function LogsMarketplace({
     loading: false,
     error: null,
   });
+
+  // Close category modal on Escape key
+  useEffect(() => {
+    if (!activeCategoryId) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && !accountSelectModal.isOpen) {
+        setActiveCategoryId(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeCategoryId, accountSelectModal.isOpen]);
 
   // Single Credentials Delivery Modal (Step 2 for single item buy)
   const [deliveryModal, setDeliveryModal] = useState({
@@ -172,11 +184,13 @@ export default function LogsMarketplace({
     }, 2000);
   };
 
-  const toggleCategory = (categoryId) => {
-    setExpandedCategories(prev => ({
-      ...prev,
-      [categoryId]: !prev[categoryId]
-    }));
+  const activeCategoryModal = useMemo(
+    () => categories.find(c => c.id === activeCategoryId) || null,
+    [categories, activeCategoryId]
+  );
+
+  const openCategoryModal = (categoryId) => {
+    setActiveCategoryId(categoryId);
   };
 
   // Open the Account Log Selection Modal for a specific sub-type
@@ -388,16 +402,7 @@ export default function LogsMarketplace({
       });
   }, [categories, selectedPlatform, searchQuery]);
 
-  // Auto-expand category if a search matches
-  useEffect(() => {
-    if (searchQuery.trim()) {
-      const openMap = {};
-      categories.forEach(cat => {
-        openMap[cat.id] = true;
-      });
-      setExpandedCategories(openMap);
-    }
-  }, [searchQuery, categories]);
+  // Open category modal if a search matches? Keep user control clean; no auto-popup on load.
 
   // Compute available accounts for the active selection modal
   const modalAvailableAccounts = useMemo(() => {
@@ -537,164 +542,192 @@ export default function LogsMarketplace({
             */}
           </div>
 
-          {/* AccsZone 2-Tier Catalog Container */}
-          <div className="accszone-container">
+          {/* Boxy Square Category Grid (replaces old inline dropdown accordions) */}
+          <div className="logs-category-grid">
             {loading && categories.length === 0 ? (
-              <div className="accszone-loading">
+              <div className="accszone-loading" style={{ gridColumn: '1 / -1' }}>
                 <span className="waiting-dot-pulse mr-2" /> Syncing live verified inventory...
               </div>
             ) : filteredCatalog.length === 0 ? (
-              <div className="accszone-empty-search">
+              <div className="accszone-empty-search" style={{ gridColumn: '1 / -1' }}>
                 No account categories found matching "{searchQuery}".
               </div>
             ) : (
               filteredCatalog.map(cat => {
-                const isExpanded = !!expandedCategories[cat.id];
                 const hasItems = Array.isArray(cat.items) && cat.items.length > 0;
-                const headerTitle = cat.subtitle ? `${cat.name} - ${cat.subtitle}` : cat.name;
-
-                // Total available stock aggregated across all types
-                const totalStock = cat.totalStock !== undefined 
-                  ? cat.totalStock 
+                const totalStock = cat.totalStock !== undefined
+                  ? cat.totalStock
                   : (cat.items || []).reduce((acc, it) => acc + (it.stockCount || (it.accounts || []).filter(a => a.isAvailable !== false).length || 0), 0);
 
+                const minPrice = hasItems
+                  ? Math.min(...cat.items.map(it => Number(it.price !== undefined ? it.price : (cat.demoPrice || 1500))))
+                  : Number(cat.demoPrice || 1500);
+
                 return (
-                  <div key={cat.id} className="accszone-category-block">
-                    {/* TIER 1: Main Category Header Banner */}
-                    <button
-                      type="button"
-                      id={`accszone-header-${cat.id}`}
-                      aria-controls={`accszone-dropdown-${cat.id}`}
-                      className={`accszone-category-header ${isExpanded ? 'is-expanded' : ''}`}
-                      onClick={() => toggleCategory(cat.id)}
-                      aria-expanded={isExpanded}
-                    >
-                      <div className="accszone-cat-info">
-                        <BrandIcon iconKey={cat.icon || cat.id} name={cat.name} size={36} />
-                        <div className="accszone-cat-titles">
-                          <span className="accszone-cat-title">{headerTitle}</span>
-                        </div>
-                      </div>
-
-                      <div className="accszone-cat-meta">
-                        {/* Main Category Stock Badge: e.g. 9 Available · 3 Configs */}
-                        <span className={`accszone-cat-badge ${totalStock > 0 ? 'has-stock' : 'no-stock'}`}>
-                          {totalStock > 0 
-                            ? `${totalStock} Available · ${cat.items?.length || 0} Configurations` 
-                            : (hasItems ? `0 Available · ${cat.items?.length || 0} Configurations` : 'Catalog Synced')
-                          }
-                        </span>
-                        <span className={`accszone-chevron ${isExpanded ? 'open' : ''}`}>
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <polyline points="6 9 12 15 18 9"/>
-                          </svg>
-                        </span>
-                      </div>
-                    </button>
-
-                    {/* TIER 2: List of Account Types Directly Underneath (Fluid Grid Accordion) */}
-                    <div 
-                      className={`accszone-items-collapse ${isExpanded ? 'is-open' : ''}`}
-                      id={`accszone-dropdown-${cat.id}`}
-                      role="region"
-                      aria-labelledby={`accszone-header-${cat.id}`}
-                      aria-hidden={!isExpanded}
-                    >
-                      <div className="accszone-items-inner">
-                        <div className="accszone-items-list">
-                          {hasItems ? (
-                            (() => {
-                              const q = searchQuery.trim().toLowerCase();
-                              const matchCat = (cat.name || '').toLowerCase().includes(q) || (cat.subtitle || '').toLowerCase().includes(q);
-                              const displayItems = q && !matchCat 
-                                ? cat.items.filter(item => (item.title || '').toLowerCase().includes(q))
-                                : cat.items;
-
-                              if (displayItems.length === 0) {
-                                return (
-                                  <div className="accszone-empty-items">
-                                    <span className="accszone-empty-dot" />
-                                    <span>No configurations in {cat.name} match "{searchQuery}".</span>
-                                  </div>
-                                );
-                              }
-
-                              return displayItems.map((item, idx) => {
-                                const itemStock = item.stockCount !== undefined 
-                                  ? item.stockCount 
-                                  : (item.accounts || []).filter(a => a.isAvailable !== false).length;
-                                const isSoldOut = itemStock === 0;
-                                const isHiddenCategory = isUsernameHiddenCategory(cat.id, cat.name, cat);
-
-                                return (
-                                  <div 
-                                    key={item.id || idx} 
-                                    className={`accszone-item-row is-clickable ${isSoldOut ? 'is-sold-out' : ''}`}
-                                    onClick={() => handleOpenAccountSelect(cat, item)}
-                                    role="button"
-                                    tabIndex={0}
-                                    onKeyDown={(e) => {
-                                      if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
-                                        handleOpenAccountSelect(cat, item);
-                                      }
-                                    }}
-                                    title={isSoldOut 
-                                      ? `${cat.name} configuration is currently sold out` 
-                                      : isHiddenCategory
-                                        ? `Click to order ${cat.name}`
-                                        : `Click to view and select available ${cat.name} usernames`
-                                    }
-                                  >
-                                    {/* Top / Left Section: Icon & Full Description */}
-                                    <div className="accszone-item-main">
-                                      <BrandIcon iconKey={cat.icon || cat.id} name={cat.name} size={28} />
-
-                                      <div className="accszone-item-content">
-                                        <span className="accszone-item-title">
-                                          {item.title}
-                                        </span>
-                                      </div>
-                                    </div>
-
-                                    {/* Bottom / Right Section: Stock Box, Price Tag & CTA Button */}
-                                    <div className="accszone-item-status-col">
-                                      {/* Small UI stock box per type (e.g. 2 in stock / Sold Out) */}
-                                      <span className={`accszone-stock-box ${isSoldOut ? 'sold-out' : 'in-stock'}`}>
-                                        <span className="stock-dot" />
-                                        {isSoldOut ? 'Sold Out' : `${itemStock} in stock`}
-                                      </span>
-
-                                      <span className="accszone-price-tag font-mono">
-                                        {siteConfig.formatNaira(item.price !== undefined ? item.price : (cat.demoPrice || 1500))}
-                                      </span>
-                                      {(item.has2fa === true || (item.has2fa === undefined && cat.has2fa === true)) && (
-                                        <span className="accszone-item-tag">
-                                          ✓ 2FA Included
-                                        </span>
-                                      )}
-                                      <span className={`accszone-choose-btn ${isSoldOut ? 'disabled' : ''}`}>
-                                        {isSoldOut ? 'Sold Out' : (isHiddenCategory ? 'Order Now →' : 'Choose Username →')}
-                                      </span>
-                                    </div>
-                                  </div>
-                                );
-                              });
-                            })()
-                          ) : (
-                            <div className="accszone-empty-items">
-                              <span className="accszone-empty-dot" />
-                              <span>Specific account configurations for {cat.name} are currently being finalized with verified client inventory.</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
+                  <button
+                    key={cat.id}
+                    type="button"
+                    className="logs-category-box"
+                    onClick={() => openCategoryModal(cat.id)}
+                    aria-label={`View ${cat.name} account logs`}
+                  >
+                    <div className="logs-box-top">
+                      <span className={`logs-box-stock-pill ${totalStock > 0 ? 'has-stock' : 'no-stock'}`}>
+                        <span className="logs-box-stock-dot" />
+                        {totalStock > 0 ? `${totalStock} In Stock` : 'Out of Stock'}
+                      </span>
                     </div>
-                  </div>
+
+                    <div className="logs-box-icon-wrap">
+                      <BrandIcon
+                        iconKey={cat.icon || cat.id}
+                        name={cat.name}
+                        size={54}
+                        style={{ borderRadius: '16px' }}
+                      />
+                    </div>
+
+                    <div className="logs-box-info">
+                      <strong className="logs-box-title">{cat.name}</strong>
+                      <span className="logs-box-meta">
+                        {hasItems ? `${cat.items.length} Log Type${cat.items.length === 1 ? '' : 's'}` : 'Catalog Synced'}
+                      </span>
+                    </div>
+
+                    <div className="logs-box-price">
+                      <span className="logs-box-price-label">From</span>
+                      <span className="logs-box-price-val font-mono">{siteConfig.formatNaira(minPrice)}</span>
+                    </div>
+
+                    <span className="logs-box-cta">
+                      View Logs →
+                    </span>
+                  </button>
                 );
               })
             )}
           </div>
+
+          {/* CATEGORY LOG TYPES MODAL (Portaled to document.body) */}
+          {typeof document !== 'undefined' && activeCategoryModal && createPortal(
+            <div
+              className="logs-cat-modal-overlay"
+              onClick={() => setActiveCategoryId(null)}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="logs-cat-modal-title"
+            >
+              <div
+                className="logs-cat-modal-card"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {(() => {
+                  const cat = activeCategoryModal;
+                  const hasItems = Array.isArray(cat.items) && cat.items.length > 0;
+                  const totalStock = cat.totalStock !== undefined
+                    ? cat.totalStock
+                    : (cat.items || []).reduce((acc, it) => acc + (it.stockCount || (it.accounts || []).filter(a => a.isAvailable !== false).length || 0), 0);
+
+                  return (
+                    <>
+                      <div className="logs-cat-modal-header">
+                        <div className="logs-cat-modal-header-left">
+                          <BrandIcon
+                            iconKey={cat.icon || cat.id}
+                            name={cat.name}
+                            size={44}
+                            style={{ borderRadius: '14px' }}
+                          />
+                          <div>
+                            <h3 id="logs-cat-modal-title" className="logs-cat-modal-title">
+                              {cat.name}
+                            </h3>
+                            <p className="logs-cat-modal-subtitle">
+                              {cat.subtitle || 'Choose a log configuration below'} •{' '}
+                              <span className={totalStock > 0 ? 'text-green' : 'text-muted'}>
+                                {totalStock > 0 ? `${totalStock} Available` : 'Restocking soon'}
+                              </span>
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          className="logs-cat-modal-close"
+                          onClick={() => setActiveCategoryId(null)}
+                          aria-label="Close category logs"
+                        >
+                          ✕
+                        </button>
+                      </div>
+
+                      <div className="logs-cat-modal-body">
+                        {hasItems ? (
+                          <div className="accszone-items-list">
+                            {cat.items.map((item, idx) => {
+                              const itemStock = item.stockCount !== undefined
+                                ? item.stockCount
+                                : (item.accounts || []).filter(a => a.isAvailable !== false).length;
+                              const isSoldOut = itemStock === 0;
+                              const isHiddenCategory = isUsernameHiddenCategory(cat.id, cat.name, cat);
+
+                              return (
+                                <div
+                                  key={item.id || idx}
+                                  className={`accszone-item-row is-clickable ${isSoldOut ? 'is-sold-out' : ''}`}
+                                  onClick={() => handleOpenAccountSelect(cat, item)}
+                                  role="button"
+                                  tabIndex={0}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      handleOpenAccountSelect(cat, item);
+                                    }
+                                  }}
+                                >
+                                  <div className="accszone-item-main">
+                                    <BrandIcon iconKey={cat.icon || cat.id} name={cat.name} size={32} />
+                                    <div className="accszone-item-content">
+                                      <span className="accszone-item-title">{item.title}</span>
+                                    </div>
+                                  </div>
+
+                                  <div className="accszone-item-status-col">
+                                    <span className={`accszone-stock-box ${isSoldOut ? 'sold-out' : 'in-stock'}`}>
+                                      <span className="stock-dot" />
+                                      {isSoldOut ? 'Sold Out' : `${itemStock} in stock`}
+                                    </span>
+
+                                    <span className="accszone-price-tag font-mono">
+                                      {siteConfig.formatNaira(item.price !== undefined ? item.price : (cat.demoPrice || 1500))}
+                                    </span>
+                                    {(item.has2fa === true || (item.has2fa === undefined && cat.has2fa === true)) && (
+                                      <span className="accszone-item-tag">
+                                        ✓ 2FA Included
+                                      </span>
+                                    )}
+                                    <span className={`accszone-choose-btn ${isSoldOut ? 'disabled' : ''}`}>
+                                      {isSoldOut ? 'Sold Out' : (isHiddenCategory ? 'Order Now →' : 'Choose Username →')}
+                                    </span>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="accszone-empty-items">
+                            <span className="accszone-empty-dot" />
+                            <span>Specific account configurations for {cat.name} are currently being finalized with verified client inventory.</span>
+                          </div>
+                        )}
+                      </div>
+                    </>
+                  );
+                })()}
+              </div>
+            </div>,
+            document.body
+          )}
         </>
       )}
 

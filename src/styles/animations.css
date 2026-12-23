@@ -203,4 +203,59 @@ button:active:not(:disabled),
     opacity: 1 !important;
     transform: none !important;
   }
+
+  .snowfall-overlay {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   SUBTLE CHRISTMAS SNOWFALL OVERLAY (GPU Composited — Zero Click Blocking)
+   ========================================================================== */
+.snowfall-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.snowflake-particle {
+  position: absolute;
+  top: -24px;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 0 6px rgba(186, 230, 253, 0.45);
+  line-height: 1;
+  user-select: none;
+  opacity: var(--flake-opacity, 0.45);
+  animation-name: snowFallDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+[data-theme="light"] .snowflake-particle {
+  color: rgba(59, 130, 246, 0.42);
+  text-shadow: 0 0 4px rgba(147, 197, 253, 0.35);
+}
+
+@keyframes snowFallDrift {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--flake-sway, 18px), 52vh, 0) rotate(140deg);
+    opacity: var(--flake-opacity, 0.45);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-sway, 18px) * -0.5), 108vh, 0) rotate(280deg);
+    opacity: 0;
+  }
 }

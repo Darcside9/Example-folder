@@ -12,6 +12,7 @@ import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import LoadingScreen from './components/LoadingScreen';
+import SnowfallOverlay from './components/SnowfallOverlay';
 import { siteConfig } from './data/siteConfig';
 import { useAuth } from './lib/AuthContext';
 import { useScrollReveal } from './hooks/useScrollReveal';
@@ -70,6 +71,9 @@ export default function App() {
 
   return (
     <div className="app-root">
+      {/* Subtle festive Christmas snowfall */}
+      <SnowfallOverlay />
+
       {/* Top Navbar: only for public marketing routes */}
       {!isWorkstation && (
         <Navbar 
