@@ -1917,11 +1917,11 @@
   box-shadow: var(--cta-shadow);
 }
 
-/* Category Log Types Modal */
+/* Category Log Types Modal (above bottom nav & floating buttons) */
 .logs-cat-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1180;
+  z-index: 1220;
   background: rgba(3, 7, 18, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -2004,8 +2004,210 @@
   overscroll-behavior: contain;
 }
 
-/* Keep Username Selection / Order Modal stacked cleanly ABOVE Category Modal */
+/* Keep Username Selection / Delivery / Bulk Modals stacked cleanly ABOVE Category Modal */
 .logs-modal-overlay {
-  z-index: 1250 !important;
+  z-index: 1300 !important;
+}
+
+/* ==========================================================================
+   LIGHT MODE — Complete Username Selection & Delivery Modals Theme Fix
+   Fixes dark-navy body sandwiched between white header & footer.
+   ========================================================================== */
+[data-theme="light"] .logs-modal-overlay {
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+[data-theme="light"] .account-select-modal-box,
+[data-theme="light"] .logs-modal-box {
+  background: #ffffff !important;
+  border: 1px solid rgba(37, 99, 235, 0.16) !important;
+  color: #0b1528 !important;
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.22) !important;
+}
+
+[data-theme="light"] .account-select-header,
+[data-theme="light"] .logs-modal-header {
+  background: #f6faff !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme="light"] .account-select-title,
+[data-theme="light"] .logs-modal-title {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .account-select-subtitle,
+[data-theme="light"] .logs-modal-subtitle {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .logs-modal-close-btn {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #334155 !important;
+}
+
+[data-theme="light"] .logs-modal-close-btn:hover {
+  background: rgba(15, 23, 42, 0.12) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .account-select-security-notice {
+  background: #eef6ff !important;
+  border-top: 1px solid rgba(0, 102, 255, 0.12) !important;
+  border-bottom: 1px solid rgba(0, 102, 255, 0.12) !important;
+  color: #1e3a5f !important;
+}
+
+[data-theme="light"] .account-select-security-notice strong {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .account-select-search-wrap {
+  background: #ffffff !important;
+}
+
+[data-theme="light"] .account-select-search-wrap .logs-search-input {
+  background: #f1f6fe !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .account-select-search-wrap .logs-search-input::placeholder {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .account-select-search-wrap .logs-search-input:focus {
+  background: #ffffff !important;
+  border-color: #0066ff !important;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12) !important;
+}
+
+[data-theme="light"] .modal-selection-toolbar {
+  background: #ffffff !important;
+  color: #475569 !important;
+}
+
+[data-theme="light"] .btn-select-all {
+  background: #e6f1ff !important;
+  border-color: rgba(0, 102, 255, 0.28) !important;
+  color: #0066ff !important;
+}
+
+[data-theme="light"] .btn-select-all:hover {
+  background: #d6e8ff !important;
+  border-color: #0066ff !important;
+}
+
+[data-theme="light"] .account-select-list {
+  background: #f8fbff !important;
+}
+
+[data-theme="light"] .account-select-empty {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .account-select-item {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  color: #0b1528 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .account-select-item:hover:not(.disabled) {
+  background: #f4f8ff !important;
+  border-color: rgba(0, 102, 255, 0.34) !important;
+}
+
+[data-theme="light"] .account-select-item.selected {
+  background: #e6f1ff !important;
+  border-color: #0066ff !important;
+}
+
+[data-theme="light"] .acc-checkbox-square,
+[data-theme="light"] .acc-radio-circle {
+  border-color: rgba(15, 23, 42, 0.28) !important;
+  background: #f1f5f9 !important;
+}
+
+[data-theme="light"] .acc-checkbox-square.checked {
+  border-color: #0066ff !important;
+  background: #0066ff !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.3) !important;
+}
+
+[data-theme="light"] .acc-radio-circle.checked {
+  border-color: #0066ff !important;
+  background: #e6f1ff !important;
+}
+
+[data-theme="light"] .acc-radio-dot {
+  background: #0066ff !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .acc-avatar-circle {
+  background: #eef4ff !important;
+  border-color: rgba(0, 102, 255, 0.14) !important;
+  color: #0066ff !important;
+}
+
+[data-theme="light"] .acc-username-text {
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .acc-platform-sub {
+  color: #64748b !important;
+}
+
+[data-theme="light"] .tag-available {
+  background: #e6f9ed !important;
+  color: #15803d !important;
+  border-color: rgba(22, 163, 74, 0.28) !important;
+}
+
+[data-theme="light"] .tag-sold {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: rgba(220, 38, 38, 0.25) !important;
+}
+
+[data-theme="light"] .account-select-footer {
+  background: #f6faff !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  color: #0b1528 !important;
+}
+
+[data-theme="light"] .meta-label {
+  color: #475569 !important;
+}
+
+[data-theme="light"] .btn-action-cart {
+  background: #e6f1ff !important;
+  border-color: rgba(0, 102, 255, 0.32) !important;
+  color: #0066ff !important;
+}
+
+[data-theme="light"] .btn-action-cart:hover:not(:disabled) {
+  background: #d6e8ff !important;
+  border-color: #0066ff !important;
+}
+
+[data-theme="light"] .account-select-footer .btn-action-primary {
+  background: var(--cta-gradient) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--cta-shadow) !important;
+}
+
+[data-theme="light"] .account-select-footer .text-green {
+  color: #15803d !important;
+}
+
+[data-theme="light"] .account-select-footer .text-danger {
+  color: #dc2626 !important;
 }
 

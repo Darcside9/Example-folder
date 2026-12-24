@@ -120,7 +120,7 @@ export default function SmsReceptionModal({
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose} style={{ zIndex: 10000 }}>
+    <div className="modal-backdrop" onClick={onClose} style={{ zIndex: 1300 }}>
       <div 
         className="modal-container sms-reception-modal" 
         onClick={(e) => e.stopPropagation()}
@@ -131,10 +131,10 @@ export default function SmsReceptionModal({
           <div className="modal-title-group">
             <span className="modal-icon" style={{ fontSize: '1.4rem' }}>{countryFlag}</span>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.15rem', color: '#f8fafc' }}>
+              <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--text-heading)' }}>
                 Live SMS Carrier Reception
               </h3>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                 {countryFlag} {countryName} • {order.service_name}
               </p>
             </div>
@@ -189,7 +189,7 @@ export default function SmsReceptionModal({
                       : '0 0 10px #38bdf8'
                 }}
               />
-              <strong style={{ fontSize: '0.88rem', color: '#f8fafc' }}>
+              <strong style={{ fontSize: '0.88rem', color: 'var(--text-heading)' }}>
                 {isCodeReceived 
                   ? 'OTP Code Received • Verification Complete' 
                   : timedOut 
@@ -209,8 +209,8 @@ export default function SmsReceptionModal({
                   gap: '5px',
                   padding: '4px 10px',
                   borderRadius: '6px',
-                  background: secondsLeft < 180 ? 'rgba(239, 68, 68, 0.2)' : 'rgba(15, 23, 42, 0.6)',
-                  color: secondsLeft < 180 ? '#fca5a5' : '#38bdf8',
+                  background: secondsLeft < 180 ? 'var(--badge-danger-bg)' : 'var(--bg-pill)',
+                  color: secondsLeft < 180 ? 'var(--badge-danger-text)' : 'var(--accent-primary)',
                   fontWeight: 700,
                   fontSize: '0.84rem'
                 }}
@@ -227,20 +227,20 @@ export default function SmsReceptionModal({
             style={{
               padding: '16px',
               borderRadius: '12px',
-              background: 'rgba(15, 23, 42, 0.8)',
-              border: '1px solid rgba(148, 163, 184, 0.15)',
+              background: 'var(--bg-input)',
+              border: '1px solid var(--border-subtle)',
               textAlign: 'center',
               marginBottom: '18px'
             }}
           >
-            <span style={{ fontSize: '0.78rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               Your Dedicated Virtual Line ({countryFlag} {countryName})
             </span>
             <div 
               style={{ 
                 fontSize: '1.65rem', 
                 fontWeight: 800, 
-                color: '#f8fafc', 
+                color: 'var(--text-heading)', 
                 letterSpacing: '1px', 
                 margin: '8px 0 12px' 
               }}
@@ -271,13 +271,13 @@ export default function SmsReceptionModal({
               style={{
                 padding: '18px',
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 78, 59, 0.25))',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
+                background: 'var(--badge-success-bg)',
+                border: '1px solid rgba(16, 185, 129, 0.35)',
                 textAlign: 'center',
                 marginBottom: '18px'
               }}
             >
-              <div style={{ fontSize: '0.8rem', color: '#6ee7b7', textTransform: 'uppercase', fontWeight: 700 }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--badge-success-text)', textTransform: 'uppercase', fontWeight: 700 }}>
                 Verification Code Received
               </div>
               <div 
@@ -285,9 +285,9 @@ export default function SmsReceptionModal({
                   fontSize: '2.5rem',
                   fontWeight: 900,
                   letterSpacing: '4px',
-                  color: '#ffffff',
+                  color: 'var(--text-heading)',
                   margin: '10px 0',
-                  textShadow: '0 0 20px rgba(16, 185, 129, 0.6)'
+                  textShadow: 'none'
                 }}
               >
                 {order.sms_code}
@@ -315,14 +315,14 @@ export default function SmsReceptionModal({
                   style={{
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    background: 'rgba(0, 0, 0, 0.3)',
-                    border: '1px solid rgba(16, 185, 129, 0.2)',
+                    background: 'var(--bg-card)',
+                    border: '1px solid rgba(16, 185, 129, 0.25)',
                     fontSize: '0.82rem',
-                    color: '#cbd5e1',
+                    color: 'var(--text-secondary)',
                     textAlign: 'left'
                   }}
                 >
-                  <strong style={{ color: '#34d399', display: 'block', marginBottom: '2px', fontSize: '0.74rem' }}>
+                  <strong style={{ color: 'var(--badge-success-text)', display: 'block', marginBottom: '2px', fontSize: '0.74rem' }}>
                     Carrier Message Text:
                   </strong>
                   "{order.message_body}"
@@ -338,8 +338,8 @@ export default function SmsReceptionModal({
               style={{
                 padding: '24px 20px',
                 borderRadius: '12px',
-                background: 'rgba(30, 41, 59, 0.45)',
-                border: '1px dashed rgba(56, 189, 248, 0.35)',
+                background: 'var(--bg-input)',
+                border: '1px dashed var(--border-active)',
                 textAlign: 'center',
                 marginBottom: '18px'
               }}
@@ -347,10 +347,10 @@ export default function SmsReceptionModal({
               <div className="radar-sweep-animation" style={{ fontSize: '2.2rem', marginBottom: '8px' }}>
                 📡
               </div>
-              <strong style={{ fontSize: '1rem', color: '#f8fafc', display: 'block', marginBottom: '6px' }}>
+              <strong style={{ fontSize: '1rem', color: 'var(--text-heading)', display: 'block', marginBottom: '6px' }}>
                 Live Carrier Gateway Connected
               </strong>
-              <p style={{ fontSize: '0.84rem', color: '#94a3b8', margin: '0 0 16px', lineHeight: 1.5 }}>
+              <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: '0 0 16px', lineHeight: 1.5 }}>
                 1. Paste <strong>{order.phone_number}</strong> into {order.service_name}.<br/>
                 2. Tap <em>Send SMS verification code</em>.<br/>
                 3. Your code will appear here in real-time as soon as the carrier routes the SMS.
@@ -363,13 +363,13 @@ export default function SmsReceptionModal({
                   gap: '8px',
                   padding: '6px 16px',
                   borderRadius: '20px',
-                  background: 'rgba(56, 189, 248, 0.12)',
-                  border: '1px solid rgba(56, 189, 248, 0.25)',
+                  background: 'var(--badge-info-bg)',
+                  border: '1px solid var(--border-active)',
                   fontSize: '0.8rem',
-                  color: '#38bdf8'
+                  color: 'var(--accent-primary)'
                 }}
               >
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38bdf8', display: 'inline-block', boxShadow: '0 0 8px #38bdf8' }} />
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--accent-primary)', display: 'inline-block', boxShadow: '0 0 8px var(--accent-primary)' }} />
                 <span>Actively listening to live carrier line for OTP packet...</span>
               </div>
             </div>
@@ -381,17 +381,17 @@ export default function SmsReceptionModal({
               style={{
                 padding: '16px',
                 borderRadius: '10px',
-                background: 'rgba(239, 68, 68, 0.1)',
+                background: 'var(--badge-danger-bg)',
                 border: '1px solid rgba(239, 68, 68, 0.3)',
                 marginBottom: '18px',
                 textAlign: 'center'
               }}
             >
               <span style={{ fontSize: '1.8rem', display: 'block', marginBottom: '6px' }}>💰</span>
-              <strong style={{ color: '#fca5a5', fontSize: '0.95rem', display: 'block', marginBottom: '4px' }}>
+              <strong style={{ color: 'var(--badge-danger-text)', fontSize: '0.95rem', display: 'block', marginBottom: '4px' }}>
                 {timedOut ? 'Waiting Window Expired' : 'Line Cancelled'}
               </strong>
-              <p style={{ fontSize: '0.82rem', color: '#cbd5e1', margin: 0 }}>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0 }}>
                 {siteConfig.formatNaira(order.cost || 0)} has been automatically refunded to your wallet balance.
               </p>
             </div>
@@ -405,7 +405,7 @@ export default function SmsReceptionModal({
                 className="btn btn-secondary btn-sm"
                 onClick={handleCancelClick}
                 disabled={isCancelling}
-                style={{ color: '#fca5a5', borderColor: 'rgba(239, 68, 68, 0.3)' }}
+                style={{ color: 'var(--badge-danger-text)', borderColor: 'rgba(239, 68, 68, 0.35)' }}
               >
                 {isCancelling ? 'Refunding...' : 'Cancel & Auto-Refund'}
               </button>

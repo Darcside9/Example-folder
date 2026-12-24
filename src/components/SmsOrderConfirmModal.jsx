@@ -28,7 +28,7 @@ export default function SmsOrderConfirmModal({
   };
 
   return (
-    <div className="modal-backdrop" onClick={onClose} style={{ zIndex: 9999 }}>
+    <div className="modal-backdrop" onClick={onClose} style={{ zIndex: 1300 }}>
       <div 
         className="modal-container sms-order-confirm-modal" 
         onClick={(e) => e.stopPropagation()}
@@ -119,21 +119,21 @@ export default function SmsOrderConfirmModal({
               fontSize: '0.84rem'
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(148, 163, 184, 0.08)' }}>
-              <span style={{ color: '#94a3b8' }}>Network / Line Quality:</span>
-              <span style={{ color: '#10b981', fontWeight: 600 }}>Real Non-VoIP Physical SIM</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--border-subtle)' }}>
+              <span style={{ color: 'var(--text-muted)' }}>Network / Line Quality:</span>
+              <span style={{ color: 'var(--accent-green)', fontWeight: 600 }}>Real Non-VoIP Physical SIM</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(148, 163, 184, 0.08)' }}>
-              <span style={{ color: '#94a3b8' }}>Waiting Window Limit:</span>
-              <span style={{ color: '#f8fafc', fontWeight: 600 }}>15 Minutes Active Gateway</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--border-subtle)' }}>
+              <span style={{ color: 'var(--text-muted)' }}>Waiting Window Limit:</span>
+              <span style={{ color: 'var(--text-heading)', fontWeight: 600 }}>15 Minutes Active Gateway</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid rgba(148, 163, 184, 0.08)' }}>
-              <span style={{ color: '#94a3b8' }}>Your Current Balance:</span>
-              <span style={{ color: '#f8fafc', fontWeight: 600 }}>{siteConfig.formatNaira(currentBal)}</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--border-subtle)' }}>
+              <span style={{ color: 'var(--text-muted)' }}>Your Current Balance:</span>
+              <span style={{ color: 'var(--text-heading)', fontWeight: 600 }}>{siteConfig.formatNaira(currentBal)}</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0' }}>
-              <span style={{ color: '#94a3b8' }}>Balance After Purchase:</span>
-              <span style={{ color: hasSufficientBalance ? '#38bdf8' : '#ef4444', fontWeight: 700 }}>
+              <span style={{ color: 'var(--text-muted)' }}>Balance After Purchase:</span>
+              <span style={{ color: hasSufficientBalance ? 'var(--accent-primary)' : 'var(--badge-danger-text)', fontWeight: 700 }}>
                 {hasSufficientBalance ? siteConfig.formatNaira(newBalance) : 'Insufficient Funds'}
               </span>
             </div>
@@ -147,14 +147,14 @@ export default function SmsOrderConfirmModal({
               gap: '10px',
               padding: '12px 14px',
               borderRadius: '10px',
-              background: 'rgba(16, 185, 129, 0.08)',
+              background: 'var(--badge-success-bg)',
               border: '1px solid rgba(16, 185, 129, 0.25)',
               marginBottom: '20px'
             }}
           >
             <span style={{ fontSize: '1.25rem', lineHeight: 1 }}>🛡️</span>
-            <div style={{ fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.45 }}>
-              <strong style={{ color: '#34d399', display: 'block', marginBottom: '2px' }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
+              <strong style={{ color: 'var(--badge-success-text)', display: 'block', marginBottom: '2px' }}>
                 Temporary Hold &amp; 100% Auto-Refund Guarantee
               </strong>
               Your wallet balance is only placed on a temporary hold while waiting. If no SMS OTP is received within the 15-minute window or if you cancel, <strong>{siteConfig.formatNaira(price)}</strong> is immediately and automatically refunded to your balance.
@@ -170,12 +170,12 @@ export default function SmsOrderConfirmModal({
                 justifyContent: 'space-between',
                 padding: '12px 14px',
                 borderRadius: '8px',
-                background: 'rgba(239, 68, 68, 0.12)',
+                background: 'var(--badge-danger-bg)',
                 border: '1px solid rgba(239, 68, 68, 0.3)',
                 marginBottom: '16px'
               }}
             >
-              <div style={{ fontSize: '0.82rem', color: '#fca5a5' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--badge-danger-text)' }}>
                 ⚠️ You need <strong>{siteConfig.formatNaira(price - currentBal)}</strong> more to rent this number.
               </div>
               <button

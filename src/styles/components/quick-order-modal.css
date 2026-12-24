@@ -7,7 +7,7 @@
   inset: 0;
   background: var(--bg-modal-backdrop);
   backdrop-filter: blur(8px);
-  z-index: 9999;
+  z-index: 1300;
   display: flex;
   align-items: flex-end; /* Bottom sheet on mobile */
   justify-content: center;
@@ -499,9 +499,57 @@
 }
 
 /* Light Mode — Quick Order Modal Overrides */
+[data-theme="light"] .modal-backdrop {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+[data-theme="light"] .modal-container {
+  background: #ffffff;
+  color: #0b1528;
+}
+
 [data-theme="light"] .modal-header {
   background: #f6faff;
   border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .modal-form-group label {
+  color: #0b1528;
+}
+
+[data-theme="light"] .modal-select {
+  background-color: #ffffff;
+  color: #0b1528;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="light"] .modal-select option {
+  background: #ffffff;
+  color: #0b1528;
+}
+
+[data-theme="light"] .quantity-counter {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: #f8fbff;
+}
+
+[data-theme="light"] .counter-btn {
+  background: #eef4ff;
+  color: #0b1528;
+}
+
+[data-theme="light"] .counter-val {
+  color: #0b1528;
+}
+
+[data-theme="light"] .order-summary-box {
+  background: #f4f8ff;
+  border-color: rgba(37, 99, 235, 0.12);
+}
+
+[data-theme="light"] .summary-row strong,
+[data-theme="light"] .total-row {
+  color: #0b1528;
 }
 
 [data-theme="light"] .modal-auth-required-view h4,

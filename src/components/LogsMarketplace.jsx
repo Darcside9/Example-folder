@@ -721,7 +721,7 @@ export default function LogsMarketplace({
       {/* =========================================================================
           STEP 1: ACCOUNT LOG SELECTION MODAL (MULTI-SELECT USERNAME PREVIEW & BULK CART)
           ========================================================================= */}
-      {accountSelectModal.isOpen && accountSelectModal.subType && (
+      {typeof document !== 'undefined' && accountSelectModal.isOpen && accountSelectModal.subType && createPortal(
         <div 
           className="logs-modal-overlay" 
           onClick={() => !accountSelectModal.loading && setAccountSelectModal(prev => ({ ...prev, isOpen: false }))}
@@ -1036,13 +1036,14 @@ export default function LogsMarketplace({
               );
             })()}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* =========================================================================
           STEP 2A: SINGLE CREDENTIALS DELIVERY MODAL (SINGLE ITEM PURCHASE)
           ========================================================================= */}
-      {deliveryModal.isOpen && deliveryModal.credential && (
+      {typeof document !== 'undefined' && deliveryModal.isOpen && deliveryModal.credential && createPortal(
         <div className="logs-modal-overlay">
           <div className="logs-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="logs-modal-header">
@@ -1251,13 +1252,14 @@ export default function LogsMarketplace({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* =========================================================================
           STEP 2B: BULK PURCHASE DIRECTIVE MODAL (BULK CHECKOUT SUCCESS)
           ========================================================================= */}
-      {bulkDirectiveModal.isOpen && (
+      {typeof document !== 'undefined' && bulkDirectiveModal.isOpen && createPortal(
         <div className="logs-modal-overlay">
           <div className="bulk-directive-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="bulk-directive-header">
@@ -1349,7 +1351,8 @@ export default function LogsMarketplace({
               </button>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* =========================================================================

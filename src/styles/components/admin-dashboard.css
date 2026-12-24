@@ -2372,7 +2372,7 @@ tr.row-invalid td {
   inset: 0;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
-  z-index: 1000;
+  z-index: 1300;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3368,6 +3368,11 @@ tr.row-invalid td {
   box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.12);
 }
 
+[data-theme="light"] .inv-modal-overlay {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+[data-theme="light"] .inv-modal-box,
 [data-theme="light"] .inv-modal-content,
 [data-theme="light"] .admin-modal-card,
 [data-theme="light"] .inv-delete-dialog {
@@ -3375,6 +3380,25 @@ tr.row-invalid td {
   border-color: rgba(37, 99, 235, 0.16);
   color: #0b1528;
   box-shadow: var(--shadow-modal);
+}
+
+[data-theme="light"] .inv-modal-header {
+  border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .inv-modal-title {
+  color: #0b1528;
+}
+
+[data-theme="light"] .inv-modal-close:hover {
+  color: #0b1528;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .inv-cred-field {
+  background: #f4f8ff;
+  border-color: rgba(37, 99, 235, 0.12);
+  color: #0b1528;
 }
 
 [data-theme="light"] .btn-keepalive-ping,

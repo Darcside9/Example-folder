@@ -1338,7 +1338,7 @@ export default function AdminDashboard({ onShowToast }) {
       </div>
 
       {/* Google Firebase Cloud Database Always-On Status Banner */}
-      <div className="db-keepalive-banner" style={{ borderLeft: '4px solid #f59e0b', background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.8))' }}>
+      <div className="db-keepalive-banner" style={{ borderLeft: '4px solid #f59e0b', background: 'var(--bg-card)' }}>
         <div className="db-keepalive-header">
           <div className="db-keepalive-title-group">
             <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -2115,7 +2115,7 @@ export default function AdminDashboard({ onShowToast }) {
                           </td>
 
                           <td>
-                            <strong style={{ color: '#fff', fontSize: '0.84rem' }}>
+                            <strong style={{ color: 'var(--text-heading)', fontSize: '0.84rem' }}>
                               ₦{Number(log.price || 1500).toLocaleString()}
                             </strong>
                           </td>
@@ -2357,7 +2357,7 @@ export default function AdminDashboard({ onShowToast }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <BrandIcon iconKey={activeDelimiterPlatform?.icon} name={activeDelimiterPlatform?.name} size={40} />
                     <div>
-                      <h4 style={{ margin: 0, fontSize: '1.1rem', color: '#fff' }}>
+                      <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--text-heading)' }}>
                         {activeDelimiterPlatform?.name} Credential Format
                       </h4>
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -3621,7 +3621,7 @@ export default function AdminDashboard({ onShowToast }) {
                     onChange={(e) => setNewPlatformForm({ ...newPlatformForm, has2fa: e.target.checked })}
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#38bdf8' }}
                   />
-                  <span style={{ fontWeight: 600, color: '#fff' }}>Enable 2FA Badge for this Platform</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-heading)' }}>Enable 2FA Badge for this Platform</span>
                 </label>
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   If checked, packages under this category show the 2FA badge unless customized. (Disabled by default)
@@ -3725,7 +3725,7 @@ export default function AdminDashboard({ onShowToast }) {
                     onChange={(e) => setNewPackageForm({ ...newPackageForm, has2fa: e.target.checked })}
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#38bdf8' }}
                   />
-                  <span style={{ fontWeight: 600, color: '#fff' }}>2FA Authentication Included</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-heading)' }}>2FA Authentication Included</span>
                 </label>
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   Displays the &quot;✓ 2FA Included&quot; badge on this package in the marketplace. (Disabled by default)
@@ -3853,7 +3853,7 @@ export default function AdminDashboard({ onShowToast }) {
                     onChange={(e) => setEditingPlatformForm({ ...editingPlatformForm, has2fa: e.target.checked })}
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#38bdf8' }}
                   />
-                  <span style={{ fontWeight: 600, color: '#fff' }}>Enable 2FA Badge for this Platform</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-heading)' }}>Enable 2FA Badge for this Platform</span>
                 </label>
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   If checked, packages under this category show the 2FA badge unless customized. (Disabled by default)
@@ -3947,7 +3947,7 @@ export default function AdminDashboard({ onShowToast }) {
                     onChange={(e) => setEditingPackageForm({ ...editingPackageForm, has2fa: e.target.checked })}
                     style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#38bdf8' }}
                   />
-                  <span style={{ fontWeight: 600, color: '#fff' }}>2FA Authentication Included</span>
+                  <span style={{ fontWeight: 600, color: 'var(--text-heading)' }}>2FA Authentication Included</span>
                 </label>
                 <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '4px' }}>
                   Displays the &quot;✓ 2FA Included&quot; badge on this package in the marketplace. (Disabled by default)
@@ -4165,7 +4165,7 @@ export default function AdminDashboard({ onShowToast }) {
                 <span style={{ color: '#f87171', fontWeight: 700, fontSize: '0.85rem', display: 'block', marginBottom: '4px' }}>
                   🛒 Purchase Fulfillment Information
                 </span>
-                <div style={{ fontSize: '0.8rem', color: '#fff', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-heading)', display: 'flex', flexDirection: 'column', gap: '3px' }}>
                   <div><strong>Buyer Email:</strong> {logDetailsModal.soldToEmail || 'N/A'}</div>
                   <div><strong>Buyer User ID:</strong> {logDetailsModal.soldToUserId || 'N/A'}</div>
                   <div><strong>Fulfilled At:</strong> {logDetailsModal.soldAt ? formatDateTime(logDetailsModal.soldAt) : 'N/A'}</div>

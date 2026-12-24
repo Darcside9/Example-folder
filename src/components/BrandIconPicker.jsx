@@ -40,7 +40,7 @@ export default function BrandIconPicker({
         inset: 0,
         backgroundColor: 'var(--bg-modal-backdrop)',
         backdropFilter: 'blur(8px)',
-        zIndex: 9999,
+        zIndex: 1350,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -111,9 +111,9 @@ export default function BrandIconPicker({
                 width: '100%',
                 padding: '10px 14px',
                 borderRadius: '8px',
-                border: '1px solid #334155',
-                backgroundColor: '#090d16',
-                color: '#f8fafc',
+                border: '1px solid var(--border-subtle)',
+                backgroundColor: 'var(--bg-input)',
+                color: 'var(--text-heading)',
                 fontSize: '14px',
                 outline: 'none',
                 boxSizing: 'border-box'
@@ -129,7 +129,7 @@ export default function BrandIconPicker({
                   transform: 'translateY(-50%)',
                   background: 'none',
                   border: 'none',
-                  color: '#64748b',
+                  color: 'var(--text-muted)',
                   cursor: 'pointer',
                   fontSize: '14px'
                 }}
@@ -160,9 +160,9 @@ export default function BrandIconPicker({
                   fontSize: '12px',
                   fontWeight: '500',
                   border: '1px solid',
-                  borderColor: activeCategory === cat ? '#38bdf8' : 'rgba(255, 255, 255, 0.1)',
-                  backgroundColor: activeCategory === cat ? 'rgba(56, 189, 248, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                  color: activeCategory === cat ? '#38bdf8' : '#94a3b8',
+                  borderColor: activeCategory === cat ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                  backgroundColor: activeCategory === cat ? 'var(--badge-info-bg)' : 'var(--bg-pill)',
+                  color: activeCategory === cat ? 'var(--accent-primary)' : 'var(--text-secondary)',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
                   transition: 'all 0.15s ease'
@@ -187,7 +187,7 @@ export default function BrandIconPicker({
           }}
         >
           {filteredIcons.length === 0 ? (
-            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px 10px', color: '#64748b' }}>
+            <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '40px 10px', color: 'var(--text-muted)' }}>
               <p style={{ fontSize: '15px', marginBottom: '8px' }}>No brand logos found matching "{searchQuery}"</p>
               <button
                 type="button"
@@ -195,9 +195,9 @@ export default function BrandIconPicker({
                 style={{
                   padding: '6px 12px',
                   borderRadius: '6px',
-                  backgroundColor: '#1e293b',
-                  color: '#38bdf8',
-                  border: '1px solid #334155',
+                  backgroundColor: 'var(--bg-pill)',
+                  color: 'var(--accent-primary)',
+                  border: '1px solid var(--border-subtle)',
                   cursor: 'pointer'
                 }}
               >
@@ -216,8 +216,8 @@ export default function BrandIconPicker({
                     onClose();
                   }}
                   style={{
-                    backgroundColor: isSelected ? 'rgba(56, 189, 248, 0.15)' : 'rgba(15, 23, 42, 0.7)',
-                    border: `1.5px solid ${isSelected ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)'}`,
+                    backgroundColor: isSelected ? 'var(--badge-info-bg)' : 'var(--bg-input)',
+                    border: `1.5px solid ${isSelected ? 'var(--accent-primary)' : 'var(--border-subtle)'}`,
                     borderRadius: '12px',
                     padding: '12px 8px 10px',
                     display: 'flex',
@@ -230,13 +230,13 @@ export default function BrandIconPicker({
                   }}
                   onMouseEnter={e => {
                     if (!isSelected) {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+                      e.currentTarget.style.borderColor = 'var(--border-active)';
                       e.currentTarget.style.transform = 'translateY(-2px)';
                     }
                   }}
                   onMouseLeave={e => {
                     if (!isSelected) {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+                      e.currentTarget.style.borderColor = 'var(--border-subtle)';
                       e.currentTarget.style.transform = 'none';
                     }
                   }}
@@ -246,7 +246,7 @@ export default function BrandIconPicker({
                     style={{
                       fontSize: '11px',
                       fontWeight: isSelected ? '600' : '400',
-                      color: isSelected ? '#38bdf8' : '#cbd5e1',
+                      color: isSelected ? 'var(--accent-primary)' : 'var(--text-secondary)',
                       textAlign: 'center',
                       lineHeight: '1.2',
                       wordBreak: 'break-word',
@@ -264,7 +264,7 @@ export default function BrandIconPicker({
                         width: '8px',
                         height: '8px',
                         borderRadius: '50%',
-                        backgroundColor: '#38bdf8'
+                        backgroundColor: 'var(--accent-primary)'
                       }}
                     />
                   )}
@@ -278,8 +278,8 @@ export default function BrandIconPicker({
         <div
           style={{
             padding: '12px 20px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-            backgroundColor: '#090d16',
+            borderTop: '1px solid var(--border-subtle)',
+            backgroundColor: 'var(--bg-input)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between'
@@ -288,8 +288,8 @@ export default function BrandIconPicker({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <BrandIcon iconKey={currentSelection.id} size={32} />
             <div>
-              <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>Active Selection</span>
-              <span style={{ fontSize: '13px', fontWeight: '600', color: '#f8fafc' }}>
+              <span style={{ fontSize: '11px', color: 'var(--text-muted)', display: 'block' }}>Active Selection</span>
+              <span style={{ fontSize: '13px', fontWeight: '600', color: 'var(--text-heading)' }}>
                 {currentSelection.name}
               </span>
             </div>
@@ -300,8 +300,8 @@ export default function BrandIconPicker({
             style={{
               padding: '8px 18px',
               borderRadius: '8px',
-              backgroundColor: '#38bdf8',
-              color: '#0f172a',
+              background: 'var(--cta-gradient)',
+              color: '#ffffff',
               fontWeight: '600',
               fontSize: '13px',
               border: 'none',

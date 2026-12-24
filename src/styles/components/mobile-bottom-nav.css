@@ -107,7 +107,7 @@
   transform: translateX(-50%) scaleX(1);
 }
 
-/* Hide completely on Desktop (>= 1024px) & place WhatsApp cleanly above Cart & Cart Drawer */
+/* Hide completely on Desktop (>= 1024px) & place WhatsApp cleanly above Cart (below modals) */
 @media (min-width: 1024px) {
   .mobile-bottom-nav {
     display: none;
@@ -116,7 +116,7 @@
   .mtel-floating-support-btn {
     bottom: 92px !important;
     right: 24px !important;
-    z-index: 1210 !important;
+    z-index: 960 !important;
   }
 }
 
@@ -133,7 +133,7 @@
   .mtel-floating-support-btn {
     bottom: calc(152px + env(safe-area-inset-bottom, 0px)) !important;
     right: 16px !important;
-    z-index: 1210 !important;
+    z-index: 960 !important;
   }
 
   /* Option 2: On public pages (< 1024px), keep Support in bottom nav and hide floating WhatsApp bubble */
