@@ -1750,21 +1750,21 @@
 .logs-category-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
   width: 100%;
 }
 
 @media (min-width: 640px) {
   .logs-category-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    gap: 14px;
   }
 }
 
 @media (min-width: 1024px) {
   .logs-category-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    gap: 14px;
   }
 }
 
@@ -1773,9 +1773,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
-  padding: 14px 12px;
-  border-radius: 20px;
+  gap: 8px;
+  padding: 12px 10px;
+  border-radius: 16px;
   background: var(--bg-card);
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card);
@@ -1865,9 +1865,9 @@
 
 .logs-box-title {
   font-family: var(--font-display);
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.22;
   color: var(--text-heading);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -1876,7 +1876,7 @@
 }
 
 .logs-box-meta {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--text-muted);
 }
@@ -1906,12 +1906,13 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 36px;
-  padding: 7px 10px;
+  min-height: 30px;
+  padding: 5px 10px;
+  margin-top: auto;
   border-radius: 999px;
   background: var(--cta-gradient);
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 700;
   box-shadow: var(--cta-shadow);
 }

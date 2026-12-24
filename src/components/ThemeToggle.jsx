@@ -13,7 +13,7 @@ export default function ThemeToggle({ variant = 'icon', className = '', showLabe
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={(e) => toggleTheme(e)}
       className={`theme-toggle-btn theme-toggle-${variant} ${isLight ? 'is-light' : 'is-dark'} ${className}`}
       aria-label={label}
       title={label}

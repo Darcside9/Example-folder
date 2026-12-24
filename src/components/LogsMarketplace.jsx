@@ -554,14 +554,9 @@ export default function LogsMarketplace({
               </div>
             ) : (
               filteredCatalog.map(cat => {
-                const hasItems = Array.isArray(cat.items) && cat.items.length > 0;
                 const totalStock = cat.totalStock !== undefined
                   ? cat.totalStock
                   : (cat.items || []).reduce((acc, it) => acc + (it.stockCount || (it.accounts || []).filter(a => a.isAvailable !== false).length || 0), 0);
-
-                const minPrice = hasItems
-                  ? Math.min(...cat.items.map(it => Number(it.price !== undefined ? it.price : (cat.demoPrice || 1500))))
-                  : Number(cat.demoPrice || 1500);
 
                 return (
                   <button
@@ -582,21 +577,13 @@ export default function LogsMarketplace({
                       <BrandIcon
                         iconKey={cat.icon || cat.id}
                         name={cat.name}
-                        size={54}
-                        style={{ borderRadius: '16px' }}
+                        size={44}
+                        style={{ borderRadius: '14px' }}
                       />
                     </div>
 
                     <div className="logs-box-info">
                       <strong className="logs-box-title">{cat.name}</strong>
-                      <span className="logs-box-meta">
-                        {hasItems ? `${cat.items.length} Log Type${cat.items.length === 1 ? '' : 's'}` : 'Catalog Synced'}
-                      </span>
-                    </div>
-
-                    <div className="logs-box-price">
-                      <span className="logs-box-price-label">From</span>
-                      <span className="logs-box-price-val font-mono">{siteConfig.formatNaira(minPrice)}</span>
                     </div>
 
                     <span className="logs-box-cta">

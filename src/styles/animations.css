@@ -259,3 +259,36 @@ button:active:not(:disabled),
     opacity: 0;
   }
 }
+
+/* ==========================================================================
+   ORIGIN-AWARE THEME RIPPLE (VIEW TRANSITIONS API — ZERO LAG SWAP)
+   Temporarily pauses per-element CSS transitions so the browser composites
+   a single smooth GPU ripple expanding from the theme button coordinates.
+   ========================================================================== */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
